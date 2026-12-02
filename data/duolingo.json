@@ -1,13 +1,13 @@
 {
   "username": "SyedUHannan",
   "name": "Syed Umer Hannan",
-  "streak": 551,
-  "totalXp": 109717,
+  "streak": 555,
+  "totalXp": 111544,
   "learningLanguage": null,
   "courses": [
     {
       "title": "French",
-      "xp": 92772,
+      "xp": 92974,
       "learningLanguage": "fr"
     },
     {
@@ -28,5 +28,5 @@
   ],
   "profileUrl": "https://www.duolingo.com/u/SyedUHannan",
   "widgetSvg": "https://duolingo-stats-card.vercel.app/api?username=SyedUHannan&theme=forest",
-  "updatedAt": "2026-11-28T14:54:22Z"
+  "updatedAt": "2026-12-02T00:54:48Z"
 }

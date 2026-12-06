@@ -7,7 +7,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Publications and preprints by Syed Umer Hannan in bioinformatics, clinical review, and related areas." name="description"/>
-<meta content="cardiac regenerative medicine, cardiology, stem cell cardiology, myocardial repair, heart regeneration, Virelion Biotech, Syed Umer Hannan" name="keywords"/>
+<meta content="cardiac aging, mitochondrial biology, cardiac regenerative medicine, cardiology, stem cell cardiology, myocardial repair, heart regeneration, Virelion Biotech, Syed Umer Hannan" name="keywords"/>
 <meta content="Research · Syed Umer Hannan" property="og:title"/>
 <meta content="Publications and preprints by Syed Umer Hannan in bioinformatics, clinical review, and related areas." property="og:description"/>
 <meta content="website" property="og:type"/>
@@ -1085,6 +1085,82 @@ body.dark-mode .page-title{
   background:transparent !important;
 }
 
+
+.graph-shell{
+  position:relative;
+  width:100%;
+  height:640px;
+  min-height:640px;
+  border-radius:18px;
+  overflow:hidden;
+  border:1.5px solid var(--paper3);
+  background:#0b120e;
+}
+#research-3d-graph{
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  border:none !important;
+  border-radius:0 !important;
+  background:transparent !important;
+}
+.graph-pad{
+  position:absolute;
+  z-index:5;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  pointer-events:auto;
+}
+.graph-pad-z{
+  left:12px;
+  bottom:12px;
+}
+.graph-pad-xy{
+  right:12px;
+  bottom:12px;
+  align-items:center;
+}
+.graph-pad-mid{
+  display:flex;
+  gap:6px;
+}
+.graph-btn{
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  border:1px solid rgba(180,220,190,0.35);
+  background:rgba(12,22,16,0.82);
+  color:#d8edd8;
+  font-size:0.95rem;
+  font-weight:600;
+  line-height:1;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 4px 14px rgba(0,0,0,0.35);
+  transition:background .15s ease, border-color .15s ease, transform .12s ease;
+  padding:0;
+  font-family:var(--mono), ui-monospace, monospace;
+}
+.graph-btn:hover{
+  background:rgba(45,120,70,0.55);
+  border-color:rgba(143,217,154,0.7);
+  color:#fff;
+}
+.graph-btn:active{
+  transform:scale(0.94);
+  background:rgba(61,154,92,0.7);
+}
+body.dark-mode .graph-btn{
+  background:rgba(8,14,10,0.88);
+  border-color:rgba(143,217,154,0.28);
+}
+@media (max-width:900px){
+  .graph-shell{height:480px;min-height:480px}
+  .graph-btn{width:36px;height:36px;font-size:0.85rem}
+}
+
 </style>
 </head>
 <body>
@@ -1161,14 +1237,28 @@ body.dark-mode .page-title{
 <div class="container"><main id="main-content">
 <div class="page-section active" id="research" style="display:block">
 <h1 class="section-label page-title">Research</h1>
-<p class="research-lede">Drag to orbit the map. Click a node for the topic and links. Directions I follow in cardiac regenerative science.</p>
+<p class="research-lede">Drag to orbit the map. Click a node for the topic and links. Directions I follow across cardiac aging, mitochondria, and repair.</p>
 
 <div class="atlas-layout" data-atlas-stage>
+  <div class="graph-shell">
   <div id="research-3d-graph" role="img" aria-label="Interactive 3D research topic map"></div>
+  <div class="graph-pad graph-pad-z" aria-label="Depth controls">
+    <button type="button" class="graph-btn" data-cam="zin" title="Move closer (Z in)" aria-label="Move closer">Z+</button>
+    <button type="button" class="graph-btn" data-cam="zout" title="Move farther (Z out)" aria-label="Move farther">Z−</button>
+  </div>
+  <div class="graph-pad graph-pad-xy" aria-label="Pan controls">
+    <button type="button" class="graph-btn graph-btn-up" data-cam="up" title="Pan up" aria-label="Pan up">↑</button>
+    <div class="graph-pad-mid">
+      <button type="button" class="graph-btn" data-cam="left" title="Pan left" aria-label="Pan left">←</button>
+      <button type="button" class="graph-btn" data-cam="right" title="Pan right" aria-label="Pan right">→</button>
+    </div>
+    <button type="button" class="graph-btn graph-btn-down" data-cam="down" title="Pan down" aria-label="Pan down">↓</button>
+  </div>
+</div>
   <aside class="atlas-context" data-atlas-context aria-live="polite">
     <p class="atlas-context-label">Shared problem</p>
     <h2>Shared problem</h2>
-    <p>After injury the adult heart mostly scars. Click a node in the 3D map for recovery biology, tissue engineering, cell therapy, models, electrophysiology, fibrosis, and open tools.</p>
+    <p>Adult myocardium ages, loses resilience, and mostly scars after injury. Click a node for aging, mitochondria, recovery, tissue engineering, cell therapy, models, electrophysiology, fibrosis, and open tools.</p>
   </aside>
 </div>
 
@@ -1303,7 +1393,9 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
 <script>
 (function(){
   var META = {
-    core: { title: "Shared problem", body: "After injury the adult heart mostly scars. The areas around this node are the parts of that problem I follow most closely.", links: [] },
+    core: { title: "Shared problem", body: "Adult myocardium ages, loses resilience, and mostly scars after injury. The nodes around this are the parts of that problem I follow most closely.", links: [] },
+    aging: { title: "Cardiac aging", body: "How the heart changes with age: stiffness, cell loss, senescence, and the slow decline in repair capacity that shapes late-life disease.", links: [] },
+    mito: { title: "Mitochondrial biology", body: "Energy failure, quality control, and redox stress in cardiomyocytes. Mitochondria sit under both aging and post-injury decline.", links: [] },
     recovery: { title: "Post-injury recovery", body: "Remodeling after damage: what limits return of function, and which signals push tissue toward recovery instead of permanent scar.", links: [{href:"https://doi.org/10.1038/nature11139", text:"Neonatal heart regeneration (Nature) ↗"}] },
     tissue: { title: "Tissue engineering", body: "Engineered heart tissue, patches, organoids, and scaffolds — building contractile tissue and asking how it integrates after implantation.", links: [{href:"https://doi.org/10.1038/s41551-018-0271-5", text:"Engineered heart muscle (Nat Biomed Eng) ↗"}] },
     ipsc: { title: "iPSC cell therapy", body: "iPSC-derived cardiomyocytes for replacement or support: differentiation, maturation, engraftment, and safety constraints at scale.", links: [{href:"https://doi.org/10.1038/nature25771", text:"Advanced maturation of cardiac tissue (Nature) ↗"},{href:"https://doi.org/10.1038/nature13233", text:"Primate regeneration study (Nature) ↗"}] },
@@ -1315,6 +1407,8 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
 
   var nodes = [
     { id: "core", name: "Shared problem", group: 0, val: 8 },
+    { id: "aging", name: "Cardiac aging", group: 1, val: 5 },
+    { id: "mito", name: "Mitochondrial biology", group: 1, val: 5 },
     { id: "recovery", name: "Post-injury recovery", group: 1, val: 5 },
     { id: "tissue", name: "Tissue engineering", group: 1, val: 5 },
     { id: "ipsc", name: "iPSC cell therapy", group: 1, val: 5 },
@@ -1363,6 +1457,8 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
     .nodeColor(function(n) {
       var map = {
         core: "#e8c547",
+        aging: "#d4a017",
+        mito: "#7a9e9f",
         recovery: "#3d9a5c",
         tissue: "#2a8f9a",
         ipsc: "#4caf75",
@@ -1391,6 +1487,44 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
     .onNodeHover(function(node) {
       el.style.cursor = node ? "pointer" : "grab";
     });
+
+  var STEP_XY = 28;
+  var STEP_Z = 36;
+  function nudgeCamera(dir){
+    var pos = Graph.cameraPosition();
+    var look = Graph.cameraPosition().lookAt || { x:0, y:0, z:0 };
+    // approximate look-at as origin of graph (0,0,0) if library does not expose it
+    var lx = 0, ly = 0, lz = 0;
+    try {
+      // three-force-graph keeps internal camera; use position only and pan in camera plane
+      var cam = pos;
+      var nx = cam.x, ny = cam.y, nz = cam.z;
+      if(dir === "left"){ nx -= STEP_XY; }
+      else if(dir === "right"){ nx += STEP_XY; }
+      else if(dir === "up"){ ny += STEP_XY; }
+      else if(dir === "down"){ ny -= STEP_XY; }
+      else if(dir === "zin"){
+        // move toward origin
+        var len = Math.hypot(nx, ny, nz) || 1;
+        var f = Math.max(0.55, (len - STEP_Z) / len);
+        nx *= f; ny *= f; nz *= f;
+      }
+      else if(dir === "zout"){
+        var len2 = Math.hypot(nx, ny, nz) || 1;
+        var f2 = (len2 + STEP_Z) / len2;
+        nx *= f2; ny *= f2; nz *= f2;
+      }
+      Graph.cameraPosition({ x: nx, y: ny, z: nz }, { x: lx, y: ly, z: lz }, 280);
+    } catch(e) {}
+  }
+  document.querySelectorAll(".graph-pad [data-cam]").forEach(function(btn){
+    btn.addEventListener("click", function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      nudgeCamera(btn.getAttribute("data-cam"));
+    });
+  });
+
 
   // fit
   

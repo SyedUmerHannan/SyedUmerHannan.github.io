@@ -1,24 +1,32 @@
 {
-  "updated": "2026-11-13T18:22:35Z",
   "username": "SyedUHannan",
-  "streak": 536,
-  "totalXp": 102378,
+  "name": "Syed Umer Hannan",
+  "streak": 569,
+  "totalXp": 116822,
+  "learningLanguage": "fr",
   "courses": [
     {
       "title": "French",
-      "xp": 91006,
-      "learning": "fr"
+      "xp": 94632,
+      "learningLanguage": "fr"
+    },
+    {
+      "title": "Spanish",
+      "xp": 339,
+      "learningLanguage": "es"
     },
     {
       "title": "Latin",
-      "xp": 24,
-      "learning": "la"
+      "xp": 198,
+      "learningLanguage": "la"
     },
     {
       "title": "Ukrainian",
       "xp": 62,
-      "learning": "uk"
+      "learningLanguage": "uk"
     }
   ],
-  "profile": "https://www.duolingo.com/profile/SyedUHannan"
+  "profileUrl": "https://www.duolingo.com/u/SyedUHannan",
+  "widgetSvg": "https://duolingo-stats-card.vercel.app/api?username=SyedUHannan&theme=forest",
+  "updatedAt": "2026-12-16T01:49:06Z"
 }

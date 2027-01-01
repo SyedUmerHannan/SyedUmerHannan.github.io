@@ -1078,25 +1078,44 @@ body.dark-mode .pill-cta.accent {
 
 
 
-/* === Single-coil snake frame (user CSS fixes) === */
+@media (min-width: 769px) and (max-width: 1100px) {
+  body .main {
+    padding: 52px 56px 60px 56px !important;
+  }
+  .serpent-frame {
+    top: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    left: calc(var(--sidebar-w, 228px) + 8px) !important;
+  }
+}
+
+
+
+
+
+
+/* === FINAL snake layering fix (user) === */
 html, body {
   height: 100%;
   margin: 0 !important;
   overflow: hidden !important;
 }
-/* 1. Unified dark green-black — no pure-black strip behind the snake */
-body,
-body.dark-mode {
-  background-color: #0b110d !important;
+html body,
+html body.dark-mode {
   background: #0b110d !important;
+  background-color: #0b110d !important;
+  background-image: none !important;
 }
-body:not(.dark-mode) {
-  background-color: #F5F1E8 !important;
+html body:not(.dark-mode) {
   background: #F5F1E8 !important;
+  background-color: #F5F1E8 !important;
 }
 
-/* 2. Main panel (right of sidebar) — transparent so snake scales aren't covered */
-body .main {
+/* Main = scroll surface only — NEVER a solid fill */
+html body .main,
+html body.dark-mode .main,
+html body.dark-mode div.main {
   position: fixed !important;
   top: 0 !important;
   right: 0 !important;
@@ -1107,58 +1126,65 @@ body .main {
   overflow-y: auto !important;
   z-index: 10 !important;
   box-sizing: border-box !important;
-  /* transparent — no hard rectangle over the coils */
   background: transparent !important;
   background-color: transparent !important;
-  /* keep text clear of the wavy coils */
-  padding: 68px 80px 80px 80px !important;
-  color: #0a0a0a !important;
+  background-image: none !important;
+  padding: 72px 84px 110px 84px !important;
+  color: #C0C0C0 !important;
   scrollbar-width: thin;
   scrollbar-color: #2A623D transparent;
 }
-html body.dark-mode .main,
-html body.dark-mode div.main,
-body.dark-mode .main {
+html body:not(.dark-mode) .main {
+  color: #0a0a0a !important;
+}
+
+/* Every nested box transparent — this was painting the rectangle */
+html body .main header,
+html body .main .container,
+html body .main main,
+html body .main #main-content,
+html body .main .page-section,
+html body .main .about-row,
+html body .main .about-text-col,
+html body .main .about-photo-col,
+html body .main .home-copy,
+html body .main .home-copy-block,
+html body .main .pill-row-cta,
+html body .main section,
+html body .main article,
+html body .main .wrap,
+html body .main [class*="content"],
+html body .main [class*="card"],
+html body .main [class*="box"],
+html body .main [class*="panel"] {
   background: transparent !important;
   background-color: transparent !important;
-  color: #C0C0C0 !important;
+  background-image: none !important;
+  box-shadow: none !important;
 }
 html body.dark-mode .main h1,
 html body.dark-mode .main h2,
 html body.dark-mode .main h3,
 html body.dark-mode .main p,
-html body.dark-mode .main li,
-html body.dark-mode .main a,
 html body.dark-mode .main .header-sub,
 html body.dark-mode .main .flow-lede,
 html body.dark-mode .main .header-name {
   color: #C0C0C0 !important;
 }
-/* kill nested panels that re-introduce a black box */
-body .main header,
-body .main .page-section,
-body .main section,
-body .main .home-copy,
-body .main .home-copy-block,
-body .main .about-row,
-body .main .about-text-col,
-body .main .container {
-  background: transparent !important;
-  box-shadow: none !important;
+/* photo stays opaque */
+html body .main img.about-photo,
+html body .main .about-photo {
+  background: #fff !important;
 }
-body .main::-webkit-scrollbar { width: 6px; }
-body .main::-webkit-scrollbar-thumb { background: #2A623D; border-radius: 3px; }
-body .main::-webkit-scrollbar-track { background: transparent; }
 
-/* 3. Snake overlay — on top, slight inset so head/tail never clip */
+/* Snake ON TOP of everything in the content area */
 .serpent-frame {
   position: fixed !important;
-  /* flush to main viewport, then 10px inset for breathing room */
-  top: 10px !important;
-  right: 10px !important;
-  bottom: 10px !important;
-  left: calc(var(--sidebar-w, 228px) + 10px) !important;
-  z-index: 20 !important;
+  top: 12px !important;
+  right: 12px !important;
+  bottom: 12px !important;
+  left: calc(var(--sidebar-w, 228px) + 12px) !important;
+  z-index: 999 !important;
   pointer-events: none !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -1185,150 +1211,51 @@ body:not(.dark-mode) .serpent-frame img {
   filter: brightness(0.38) contrast(1.28) !important;
 }
 
-.sidebar { z-index: 400 !important; }
+.sidebar { z-index: 1000 !important; }
+.leaf-frame { display: none !important; }
+
+body .main::-webkit-scrollbar { width: 6px; }
+body .main::-webkit-scrollbar-thumb { background: #2A623D; border-radius: 3px; }
+body .main::-webkit-scrollbar-track { background: transparent; }
 
 @media (max-width: 768px) {
   .serpent-frame { display: none !important; }
-  body .main {
+  html body .main {
     left: 0 !important;
     top: 48px !important;
     height: calc(100vh - 48px) !important;
     padding: 1rem 1.1rem 1.5rem !important;
-    background: #0b110d !important;
-  }
-  body:not(.dark-mode) .main {
-    background: #F5F1E8 !important;
   }
 }
 @media (min-width: 769px) and (max-width: 1100px) {
-  body .main {
-    padding: 52px 56px 60px 56px !important;
-  }
-  .serpent-frame {
-    top: 8px !important;
-    right: 8px !important;
-    bottom: 8px !important;
-    left: calc(var(--sidebar-w, 228px) + 8px) !important;
+  html body .main {
+    padding: 56px 60px 88px 60px !important;
   }
 }
 
 
-/* nuke rectangle overlays */
-body .main,
-body.dark-mode .main {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-}
-body.dark-mode,
-html body.dark-mode {
+/* seamless canvas — html + body same color, nothing pure black */
+html {
   background: #0b110d !important;
   background-color: #0b110d !important;
 }
-body.dark-mode .main header,
-body.dark-mode .main .container,
-body.dark-mode .main .page-section,
-body.dark-mode .main .about-row,
-body.dark-mode .main .about-text-col,
-body.dark-mode .main .about-photo-col,
-body.dark-mode .main .home-copy,
-body.dark-mode .main [class*="copy"],
-body.dark-mode .main [class*="section"] {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-/* about text col was painting a dark card — kill it */
-.about-text-col,
-.about-row,
-.home-copy-block {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-
-/* FINAL: transparent content, unified canvas, no rectangles */
 html body,
 html body.dark-mode {
   background: #0b110d !important;
   background-color: #0b110d !important;
+  background-image: none !important;
 }
 html body:not(.dark-mode) {
   background: #F5F1E8 !important;
   background-color: #F5F1E8 !important;
 }
-html body .main,
-html body.dark-mode .main {
+/* ensure no pure-black anywhere under the frame */
+html body.dark-mode .main,
+html body.dark-mode .main::before,
+html body.dark-mode .main::after {
   background: transparent !important;
   background-color: transparent !important;
-  background-image: none !important;
 }
-html body .main header,
-html body.dark-mode .main header,
-html body header {
-  background: transparent !important;
-  background-color: transparent !important;
-  border-bottom: none !important;
-  box-shadow: none !important;
-}
-html body .main .container,
-html body .main .page-section,
-html body .main .about-row,
-html body .main .about-text-col,
-html body .main .about-photo-col,
-html body .main .home-copy,
-html body .main .home-copy-block {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-/* slightly more bottom pad so last lines clear the coil */
-html body .main {
-  padding: 68px 80px 96px 80px !important;
-}
-
-
-/* kill every solid fill under the snake */
-body.dark-mode .main,
-body.dark-mode .main * {
-  background-image: none !important;
-}
-body.dark-mode .main header,
-body.dark-mode .main .container,
-body.dark-mode .main main,
-body.dark-mode .main #main-content,
-body.dark-mode .main .page-section,
-body.dark-mode .main .about-row,
-body.dark-mode .main .about-text-col,
-body.dark-mode .main .about-photo-col,
-body.dark-mode .main .pill-row-cta,
-body.dark-mode .main .home-copy,
-body.dark-mode .main .home-copy-block,
-body.dark-mode .main .flow-lede {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  border-color: transparent !important;
-}
-/* keep photo itself visible */
-body.dark-mode .main img.about-photo,
-body.dark-mode .main .about-photo {
-  background: #fff !important;
-}
-/* more inset on snake so head never clips */
-.serpent-frame {
-  top: 14px !important;
-  right: 14px !important;
-  bottom: 14px !important;
-  left: calc(var(--sidebar-w, 228px) + 14px) !important;
-}
-/* more bottom padding so CTAs clear the coil */
-html body .main {
-  padding: 72px 84px 110px 84px !important;
-}
-.leaf-frame { display: none !important; }
 
 </style>
 </head>
@@ -1538,23 +1465,32 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
 
 
 
+
+
+
 <script>
 (function(){
-  function syncMainPanel(){
+  function sync(){
+    var dark=document.body.classList.contains('dark-mode');
+    document.body.style.setProperty('background', dark ? '#0b110d' : '#F5F1E8', 'important');
+    document.body.style.setProperty('background-color', dark ? '#0b110d' : '#F5F1E8', 'important');
     var m=document.querySelector('.main');
     if(!m) return;
-    var dark=document.body.classList.contains('dark-mode');
     m.style.setProperty('background','transparent','important');
     m.style.setProperty('background-color','transparent','important');
     m.style.setProperty('color', dark ? '#C0C0C0' : '#0a0a0a', 'important');
-    document.body.style.setProperty('background', dark ? '#0b110d' : '#F5F1E8', 'important');
+    // strip solid fills from common wrappers
+    m.querySelectorAll('header, .container, main, #main-content, .page-section, .about-row, .about-text-col, .about-photo-col, section, article').forEach(function(el){
+      el.style.setProperty('background','transparent','important');
+      el.style.setProperty('background-color','transparent','important');
+      el.style.setProperty('box-shadow','none','important');
+    });
   }
   try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode');}catch(e){}
-  syncMainPanel();
-  document.addEventListener('DOMContentLoaded',syncMainPanel);
-  window.addEventListener('load',syncMainPanel);
-  var obs=new MutationObserver(syncMainPanel);
-  obs.observe(document.body,{attributes:true,attributeFilter:['class']});
+  sync();
+  document.addEventListener('DOMContentLoaded',sync);
+  window.addEventListener('load',sync);
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
   var _t=window.toggleTheme;
   window.toggleTheme=function(){
     if(typeof _t==='function')_t();
@@ -1562,8 +1498,26 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
       document.body.classList.toggle('dark-mode');
       try{localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');}catch(e){}
     }
-    setTimeout(syncMainPanel,20);
+    setTimeout(sync,20);
   };
+})();
+</script>
+
+
+<script>
+(function(){
+  function paintCanvas(){
+    var dark=document.body.classList.contains('dark-mode');
+    var c=dark?'#0b110d':'#F5F1E8';
+    document.documentElement.style.setProperty('background',c,'important');
+    document.documentElement.style.setProperty('background-color',c,'important');
+    document.body.style.setProperty('background',c,'important');
+    document.body.style.setProperty('background-color',c,'important');
+  }
+  paintCanvas();
+  document.addEventListener('DOMContentLoaded',paintCanvas);
+  window.addEventListener('load',paintCanvas);
+  new MutationObserver(paintCanvas).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 

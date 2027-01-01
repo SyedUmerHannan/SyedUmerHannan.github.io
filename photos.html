@@ -1076,69 +1076,81 @@ body.dark-mode .pill-cta.accent {
 
 
 
-/* Thin snake border — similar to old leaf rim, slightly thicker */
+@media (min-width: 1400px) {
+  .serpent-frame {
+    border-width: 42px !important;
+    border-image-width: 42px !important;
+  }
+  :root { --snake-frame-pad: 42px; }
+}
+
+
+/* === Single-coil snake frame (overlay, not border-image) === */
 .serpent-frame {
   position: fixed !important;
   top: 0 !important;
   right: 0 !important;
   bottom: 0 !important;
   left: var(--sidebar-w, 228px) !important;
-  z-index: 300 !important;
+  z-index: 20 !important;
   pointer-events: none !important;
   margin: 0 !important;
   padding: 0 !important;
+  border: none !important;
+  border-image: none !important;
   background: transparent !important;
-  border-style: solid !important;
-  border-color: transparent !important;
-  /* ~old leaf size, a bit larger */
-  border-width: 40px !important;
-  border-image-source: url("img/snake-frame-user.png") !important;
-  border-image-slice: 32% 28% 32% 28% !important;
-  border-image-width: 40px !important;
-  border-image-repeat: stretch !important;
-  border-image-outset: 0 !important;
-  box-sizing: border-box !important;
+  overflow: hidden !important;
   filter: none !important;
 }
-.serpent-frame img { display: none !important; }
-.serpent-frame::before { display: none !important; content: none !important; }
-
-body:not(.dark-mode) .serpent-frame {
-  filter: brightness(0.42) contrast(1.2);
+.serpent-frame img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  object-position: center !important;
+  display: block !important;
+  border: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
 }
-body.dark-mode .serpent-frame {
-  filter: none;
+/* Soften slightly on light mode so it reads on cream */
+body:not(.dark-mode) .serpent-frame img {
+  filter: brightness(0.38) contrast(1.28) !important;
 }
 
-:root { --snake-frame-pad: 40px; }
-
-/* Normal page scroll inside thin frame */
 html, body {
   height: 100%;
   overflow: hidden !important;
 }
 body { background: #F5F1E8 !important; }
-body.dark-mode { background: #0a0f0c !important; }
+body.dark-mode { background: #0b110d !important; }
 
+/* Content scrolls inside the coil; padding keeps type clear of scales */
 body .main {
   position: fixed !important;
-  top: var(--snake-frame-pad) !important;
-  right: var(--snake-frame-pad) !important;
-  bottom: var(--snake-frame-pad) !important;
-  left: calc(var(--sidebar-w, 228px) + var(--snake-frame-pad)) !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: var(--sidebar-w, 228px) !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
   z-index: 1 !important;
+  /* ~5–7% TB, 6–8% LR so header/photo never touch the coil */
+  padding: clamp(40px, 6vh, 64px) clamp(48px, 7vw, 72px) !important;
+  box-sizing: border-box !important;
   background: #F5F1E8 !important;
   color: #0a0a0a !important;
-  padding: 1.25rem 1.75rem 2rem !important;
-  box-sizing: border-box !important;
+  /* thin scrollbar tucked inside padded area */
+  scrollbar-width: thin;
+  scrollbar-color: #2A623D transparent;
 }
 html body.dark-mode .main,
 html body.dark-mode div.main,
 body.dark-mode .main {
-  background: #0a0f0c !important;
-  background-color: #0a0f0c !important;
+  background: #0b110d !important;
+  background-color: #0b110d !important;
   color: #C0C0C0 !important;
 }
 html body.dark-mode .main h1,
@@ -1154,31 +1166,62 @@ html body.dark-mode .main .flow-lede {
 body .main .page-section,
 body .main section,
 body .main .home-copy,
-body .main .home-copy-block {
+body .main .home-copy-block,
+body .main header {
   background: transparent !important;
   box-shadow: none !important;
 }
+body .main::-webkit-scrollbar { width: 6px; }
+body .main::-webkit-scrollbar-thumb { background: #2A623D; border-radius: 3px; }
+body .main::-webkit-scrollbar-track { background: transparent; }
+
 .sidebar { z-index: 400 !important; }
 
-@media (max-width: 900px) {
-  .serpent-frame {
-    left: 0 !important;
-    border-width: 28px !important;
-    border-image-width: 28px !important;
-  }
-  :root { --snake-frame-pad: 28px; }
+@media (max-width: 768px) {
+  /* hide snake on narrow mobile so text isn't crowded */
+  .serpent-frame { display: none !important; }
   body .main {
-    left: var(--snake-frame-pad) !important;
-    top: calc(var(--snake-frame-pad) + 48px) !important;
-    padding: 1rem !important;
+    left: 0 !important;
+    top: 48px !important;
+    padding: 1rem 1.1rem 1.5rem !important;
   }
 }
-@media (min-width: 1400px) {
-  .serpent-frame {
-    border-width: 42px !important;
-    border-image-width: 42px !important;
+@media (min-width: 769px) and (max-width: 1100px) {
+  body .main {
+    padding: clamp(32px, 5vh, 48px) clamp(36px, 5.5vw, 56px) !important;
   }
-  :root { --snake-frame-pad: 42px; }
+}
+
+
+/* Force panel to match frame bg — no gray plate */
+html body .main {
+  background: #F5F1E8 !important;
+  background-color: #F5F1E8 !important;
+}
+html body.dark-mode .main,
+html body.dark-mode div.main {
+  background: #0b110d !important;
+  background-color: #0b110d !important;
+  background-image: none !important;
+  color: #C0C0C0 !important;
+}
+html body.dark-mode .main * {
+  /* don't force all children, only text nodes via color on main */
+}
+html body.dark-mode .main h1,
+html body.dark-mode .main h2,
+html body.dark-mode .main h3,
+html body.dark-mode .main p,
+html body.dark-mode .main .header-sub,
+html body.dark-mode .main .flow-lede,
+html body.dark-mode .main .header-name {
+  color: #C0C0C0 !important;
+}
+/* hide nested black boxes on home */
+html body.dark-mode .main .about-text-col,
+html body.dark-mode .main .about-row,
+html body.dark-mode .main .home-copy {
+  background: transparent !important;
 }
 
 </style>
@@ -1293,20 +1336,42 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
 
 <div class="serpent-frame" aria-hidden="true"><img src="img/snake-frame-user.png" alt=""/></div>
 
+
+
+
+
+
+
 <script>
 (function(){
   function syncMainPanel(){
     var m=document.querySelector('.main');
     if(!m) return;
     var dark=document.body.classList.contains('dark-mode');
-    m.style.setProperty('background', dark ? '#0a0f0c' : '#F5F1E8', 'important');
-    m.style.setProperty('background-color', dark ? '#0a0f0c' : '#F5F1E8', 'important');
-    m.style.setProperty('color', dark ? '#C0C0C0' : '#0a0a0a', 'important');
+    var bg=dark?'#0b110d':'#F5F1E8';
+    var fg=dark?'#C0C0C0':'#0a0a0a';
+    m.style.setProperty('background',bg,'important');
+    m.style.setProperty('background-color',bg,'important');
+    m.style.setProperty('color',fg,'important');
   }
+  // apply theme class from storage first
+  try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode');}catch(e){}
   syncMainPanel();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncMainPanel);
+  else syncMainPanel();
+  window.addEventListener('load',syncMainPanel);
   var obs=new MutationObserver(syncMainPanel);
   obs.observe(document.body,{attributes:true,attributeFilter:['class']});
-  document.addEventListener('DOMContentLoaded',syncMainPanel);
+  // wrap toggleTheme
+  var _t=window.toggleTheme;
+  window.toggleTheme=function(){
+    if(typeof _t==='function')_t();
+    else{
+      document.body.classList.toggle('dark-mode');
+      try{localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');}catch(e){}
+    }
+    setTimeout(syncMainPanel,20);
+  };
 })();
 </script>
 

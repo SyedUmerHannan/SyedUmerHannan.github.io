@@ -529,7 +529,7 @@ footer{max-width:980px;margin-left:auto;margin-right:auto;padding-left:2.2rem;pa
   width:100%;
   max-width:980px;
   margin:0 auto;
-  aspect-ratio:1585/984;
+  aspect-ratio:16/9;
   overflow:hidden;
   border-radius:16px 14px 18px 12px;
   border:1px solid var(--paper3);
@@ -729,7 +729,7 @@ footer{max-width:980px;margin-left:auto;margin-right:auto;padding-left:2.2rem;pa
   width:100%;
   max-width:none;
   margin:0;
-  aspect-ratio:1585/984;
+  aspect-ratio:16/9;
   border-radius:10px 12px 9px 11px;
   border:1px solid var(--paper3);
   background:var(--paper2);
@@ -2160,6 +2160,30 @@ body.dark-mode .main::before {
   background:rgba(26,71,42,0.92);
 }
 
+
+/* 3D castle campus */
+.city-layer--3d{position:relative;width:100%;height:100%;}
+.castle-3d-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:none;z-index:2;background:#0a120c;
+}
+.castle-3d-canvas.is-on{display:block;}
+.city-photo-fallback{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;}
+.city-photo-fallback.is-hidden{opacity:0;pointer-events:none;position:absolute;inset:0;}
+.castle-3d-ui{
+  position:absolute;left:12px;bottom:12px;z-index:8;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.castle-3d-btn{
+  font-family:var(--mono);font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;
+  padding:8px 14px;border-radius:8px;cursor:pointer;
+  background:rgba(13,21,16,0.9);color:#C8C8C8;
+  border:1px solid rgba(170,170,170,0.45);
+}
+.castle-3d-btn:hover{color:#fff;border-color:#AAAAAA;background:rgba(26,71,42,0.95);}
+.castle-3d-hint{font-family:var(--mono);font-size:0.62rem;color:#AAAAAA;opacity:0.85;}
+.city-wrapper.city-3d-active{aspect-ratio:16/9;max-height:min(70vh,640px);}
+
 </style>
 </head>
 <body>
@@ -2255,55 +2279,28 @@ body.dark-mode .main::before {
   </div>
 </div>
 <div class="city-full">
-  <h2 class="city-heading">Explore the city</h2>
-  <p class="city-bridge">Click a building on the campus to open that part of the work.</p>
+  <h2 class="city-heading">Explore the campus</h2>
+  <p class="city-bridge">A 3D-model render of the campus. Click a label to open that page, or load the full 3D castle and orbit it.</p>
   <div class="city-wrapper">
-    <div class="city-layer">
-      <img src="img/hogwarts-campus.svg" alt="Interactive castle campus map of site sections" class="city-background" width="1585" height="984"/>
-      <a href="contact.html" class="city-icon icon-contact" title="Gatehouse — Contact">
-        <img src="img/icons/contact.svg" alt=""/>
-        <span class="city-label">Say hello</span>
-      </a>
-      <a href="press.html" class="city-icon icon-press" title="Turret — Press">
-        <img src="img/icons/home.svg" alt=""/>
-        <span class="city-label">Press</span>
-      </a>
-      <a href="index.html" class="city-icon icon-about" title="Courtyard — About">
-        <img src="img/icons/home.svg" alt=""/>
-        <span class="city-label">About</span>
-      </a>
-      <a href="research.html" class="city-icon icon-research" title="Great Hall — Research">
-        <img src="img/icons/research.svg" alt=""/>
-        <span class="city-label">Research</span>
-      </a>
-      <a href="publications.html" class="city-icon icon-bookshop" title="Astronomy tower — Publications">
-        <img src="img/icons/bookshop.svg" alt=""/>
-        <span class="city-label">Publications</span>
-      </a>
-      <a href="achievements.html" class="city-icon icon-talks-workshops" title="Square tower — Achievements">
-        <img src="img/icons/talks-workshops.svg" alt=""/>
-        <span class="city-label">Achievements</span>
-      </a>
-      <a href="blog.html" class="city-icon icon-blog" title="Library wing — Blog">
-        <img src="img/icons/van.svg" alt=""/>
-        <span class="city-label">Blog</span>
-      </a>
-      <a href="news.html" class="city-icon icon-radio" title="Clock tower — News">
-        <img src="img/icons/radio.svg" alt=""/>
-        <span class="city-label">News</span>
-      </a>
-      <a href="cv.html" class="city-icon icon-open-science" title="Bridge — CV">
-        <img src="img/icons/open-science.svg" alt=""/>
-        <span class="city-label">CV</span>
-      </a>
-      <a href="side-quests.html" class="city-icon icon-coffee" title="Side keep — Side quests">
-        <img src="img/icons/coffee-kiosk.svg" alt=""/>
-        <span class="city-label">Side quests</span>
-      </a>
-      <a href="research.html" class="city-icon icon-illustration" title="Greenhouse — Tools">
-        <img src="img/icons/illustrations.svg" alt=""/>
-        <span class="city-label">Tools</span>
-      </a>
+    <div class="city-layer city-layer--3d">
+      <!-- Photo fallback from the actual 3D model (always visible until/while 3D loads) -->
+      <img src="img/castle-pic2.jpg" alt="Hogwarts-style castle campus" class="city-background city-photo-fallback" width="1280" height="720" id="castle-photo"/>
+      <canvas id="castle-3d" class="castle-3d-canvas" aria-label="Interactive 3D castle"></canvas>
+      <div class="castle-3d-ui">
+        <button type="button" id="castle-load-3d" class="castle-3d-btn">Load 3D castle</button>
+        <span class="castle-3d-hint" id="castle-3d-status">Drag to orbit · scroll to zoom</span>
+      </div>
+      <a href="contact.html" class="city-icon icon-contact" title="Gatehouse — Contact"><span class="city-label">Say hello</span></a>
+      <a href="press.html" class="city-icon icon-press" title="Turret — Press"><span class="city-label">Press</span></a>
+      <a href="index.html" class="city-icon icon-about" title="Courtyard — About"><span class="city-label">About</span></a>
+      <a href="research.html" class="city-icon icon-research" title="Great Hall — Research"><span class="city-label">Research</span></a>
+      <a href="publications.html" class="city-icon icon-bookshop" title="Astronomy tower — Publications"><span class="city-label">Publications</span></a>
+      <a href="achievements.html" class="city-icon icon-talks-workshops" title="Square tower — Achievements"><span class="city-label">Achievements</span></a>
+      <a href="blog.html" class="city-icon icon-blog" title="Library wing — Blog"><span class="city-label">Blog</span></a>
+      <a href="news.html" class="city-icon icon-radio" title="Clock tower — News"><span class="city-label">News</span></a>
+      <a href="cv.html" class="city-icon icon-open-science" title="Bridge — CV"><span class="city-label">CV</span></a>
+      <a href="side-quests.html" class="city-icon icon-coffee" title="Side keep — Side quests"><span class="city-label">Side quests</span></a>
+      <a href="research.html" class="city-icon icon-illustration" title="Greenhouse — Tools"><span class="city-label">Tools</span></a>
     </div><!-- /.city-layer -->
   </div><!-- /.city-wrapper -->
 </div><!-- /.city-full -->
@@ -2339,6 +2336,137 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
   <div class="sf-corner sf-bl"></div>
   <div class="sf-corner sf-br"></div>
 </div>
+
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+const btn = document.getElementById('castle-load-3d');
+const canvas = document.getElementById('castle-3d');
+const photo = document.getElementById('castle-photo');
+const status = document.getElementById('castle-3d-status');
+const wrap = document.querySelector('.city-wrapper');
+if (!btn || !canvas) throw 0;
+
+let started = false;
+btn.addEventListener('click', async () => {
+  if (started) return;
+  started = true;
+  btn.disabled = true;
+  btn.textContent = 'Loading 3D…';
+  status.textContent = 'Fetching castle mesh…';
+  try {
+    const THREE = await import('three');
+    const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+    const { OBJLoader } = await import('three/addons/loaders/OBJLoader.js');
+    const { MTLLoader } = await import('three/addons/loaders/MTLLoader.js');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a120c);
+    scene.fog = new THREE.Fog(0x0a120c, 8000, 45000);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const w = canvas.clientWidth || canvas.parentElement.clientWidth;
+    const h = canvas.clientHeight || Math.max(360, canvas.parentElement.clientHeight);
+    renderer.setSize(w, h, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const camera = new THREE.PerspectiveCamera(45, w / h, 10, 100000);
+    camera.position.set(12000, 6000, 14000);
+
+    const hemi = new THREE.HemisphereLight(0xc8d8c8, 0x1A472A, 1.1);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+    sun.position.set(5000, 12000, 3000);
+    scene.add(sun);
+    const fill = new THREE.DirectionalLight(0x2A623D, 0.45);
+    fill.position.set(-8000, 4000, -6000);
+    scene.add(fill);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.target.set(0, 2000, 0);
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.minDistance = 2000;
+    controls.maxDistance = 40000;
+
+    // Load gzipped OBJ
+    status.textContent = 'Downloading mesh…';
+    const gz = await fetch('models/hogwarts/Hogwarts.obj.gz');
+    if (!gz.ok) throw new Error('mesh missing');
+    const ds = new DecompressionStream('gzip');
+    const decompressed = gz.body.pipeThrough(ds);
+    const objText = await new Response(decompressed).text();
+
+    status.textContent = 'Building scene…';
+    // Materials: simple stone + green roof heuristic by name if groups exist
+    const loader = new OBJLoader();
+    const object = loader.parse(objText);
+
+    const stoneMat = new THREE.MeshStandardMaterial({ color: 0x7a847c, roughness: 0.85, metalness: 0.05 });
+    const roofMat = new THREE.MeshStandardMaterial({ color: 0x1A472A, roughness: 0.7, metalness: 0.1 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x2a322c, roughness: 0.9 });
+    const silverMat = new THREE.MeshStandardMaterial({ color: 0xaaaaaa, roughness: 0.4, metalness: 0.6 });
+
+    object.traverse((child) => {
+      if (!child.isMesh) return;
+      const n = (child.name || child.parent?.name || '').toLowerCase();
+      if (n.includes('roof') || n.includes('pagota_roof')) child.material = roofMat;
+      else if (n.includes('gold') || n.includes('metal') || n.includes('trim')) child.material = silverMat;
+      else if (n.includes('dark') || n.includes('window') || n.includes('door')) child.material = darkMat;
+      else child.material = stoneMat;
+      child.castShadow = false;
+      child.receiveShadow = false;
+    });
+
+    // Center model
+    const box = new THREE.Box3().setFromObject(object);
+    const center = box.getCenter(new THREE.Vector3());
+    object.position.sub(center);
+    object.position.y += (box.max.y - box.min.y) * 0.05;
+    scene.add(object);
+
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z);
+    camera.position.set(maxDim * 0.9, maxDim * 0.45, maxDim * 1.05);
+    controls.target.set(0, size.y * 0.15, 0);
+    controls.update();
+
+    canvas.classList.add('is-on');
+    photo.classList.add('is-hidden');
+    wrap && wrap.classList.add('city-3d-active');
+    btn.textContent = '3D loaded';
+    status.textContent = 'Drag to orbit · scroll to zoom';
+
+    function resize() {
+      const ww = canvas.clientWidth || canvas.parentElement.clientWidth;
+      const hh = canvas.clientHeight || canvas.parentElement.clientHeight;
+      camera.aspect = ww / Math.max(hh, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(ww, hh, false);
+    }
+    window.addEventListener('resize', resize);
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+  } catch (err) {
+    console.error(err);
+    btn.textContent = '3D unavailable';
+    status.textContent = 'Showing render instead';
+    started = false;
+  }
+});
+</script>
 
 </body>
 </html>

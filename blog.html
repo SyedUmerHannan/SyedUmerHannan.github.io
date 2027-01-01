@@ -1156,90 +1156,75 @@ body.dark-mode .pill-cta.accent {
 
 
 
-/* Snake frame: full-bleed art, content only in the hole */
+
+
+
+
+
+
+/* Thin snake border — similar to old leaf rim, slightly thicker */
 .serpent-frame {
   position: fixed !important;
-  top: 0 !important; right: 0 !important; bottom: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
   left: var(--sidebar-w, 228px) !important;
   z-index: 300 !important;
   pointer-events: none !important;
-  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   background: transparent !important;
+  border-style: solid !important;
+  border-color: transparent !important;
+  /* ~old leaf size, a bit larger */
+  border-width: 40px !important;
+  border-image-source: url("img/snake-frame-user.png") !important;
+  border-image-slice: 32% 28% 32% 28% !important;
+  border-image-width: 40px !important;
+  border-image-repeat: stretch !important;
+  border-image-outset: 0 !important;
+  box-sizing: border-box !important;
+  filter: none !important;
+}
+.serpent-frame img { display: none !important; }
+.serpent-frame::before { display: none !important; content: none !important; }
+
+body:not(.dark-mode) .serpent-frame {
+  filter: brightness(0.42) contrast(1.2);
+}
+body.dark-mode .serpent-frame {
+  filter: none;
+}
+
+:root { --snake-frame-pad: 40px; }
+
+/* Normal page scroll inside thin frame */
+html, body {
+  height: 100%;
   overflow: hidden !important;
-  filter: none !important;
 }
-.serpent-frame img {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: fill !important;
-  display: block !important;
-  filter: none !important;
-  opacity: 1 !important;
-}
-body:not(.dark-mode) .serpent-frame img {
-  filter: brightness(0.4) contrast(1.25) !important;
-}
+body { background: #F5F1E8 !important; }
+body.dark-mode { background: #0a0f0c !important; }
 
-html, body { height: 100%; overflow: hidden !important; }
-body, body.dark-mode { background: #0a0f0c !important; }
-body:not(.dark-mode) { background: #F5F1E8 !important; }
-
-/* ~same ratios as transparent hole in the art */
 body .main {
   position: fixed !important;
-  top: 17% !important;
-  bottom: 17% !important;
-  left: calc(var(--sidebar-w, 228px) + 13%) !important;
-  right: 13% !important;
+  top: var(--snake-frame-pad) !important;
+  right: var(--snake-frame-pad) !important;
+  bottom: var(--snake-frame-pad) !important;
+  left: calc(var(--sidebar-w, 228px) + var(--snake-frame-pad)) !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
   z-index: 1 !important;
-  background: #0a0f0c !important;
-  color: #C0C0C0 !important;
-  padding: 1.35rem 1.5rem 1.75rem !important;
+  background: #F5F1E8 !important;
+  color: #0a0a0a !important;
+  padding: 1.25rem 1.75rem 2rem !important;
   box-sizing: border-box !important;
-}
-body:not(.dark-mode) .main {
-  background: #F5F1E8 !important;
-  color: #0a0a0a !important;
-}
-body .main .page-section,
-body .main section,
-body .main .home-copy,
-body .main .home-copy-block,
-body .main .wrap {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-.sidebar { z-index: 400 !important; }
-
-@media (max-width: 900px) {
-  .serpent-frame { left: 0 !important; }
-  body .main {
-    top: calc(48px + 14%) !important;
-    left: 10% !important;
-    right: 10% !important;
-    bottom: 14% !important;
-  }
-}
-
-
-
-
-/* Panel colors: light default, dark always wins when .dark-mode */
-body .main {
-  background: #F5F1E8 !important;
-  background-color: #F5F1E8 !important;
-  color: #0a0a0a !important;
 }
 html body.dark-mode .main,
 html body.dark-mode div.main,
 body.dark-mode .main {
   background: #0a0f0c !important;
   background-color: #0a0f0c !important;
-  background-image: none !important;
   color: #C0C0C0 !important;
 }
 html body.dark-mode .main h1,
@@ -1248,17 +1233,38 @@ html body.dark-mode .main h3,
 html body.dark-mode .main p,
 html body.dark-mode .main li,
 html body.dark-mode .main a,
-html body.dark-mode .main span,
 html body.dark-mode .main .header-sub,
 html body.dark-mode .main .flow-lede {
   color: #C0C0C0 !important;
 }
-/* Slightly tighter hole so bottom braid clears the last lines */
-body .main {
-  top: 16% !important;
-  bottom: 18% !important;
-  left: calc(var(--sidebar-w, 228px) + 12%) !important;
-  right: 12% !important;
+body .main .page-section,
+body .main section,
+body .main .home-copy,
+body .main .home-copy-block {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.sidebar { z-index: 400 !important; }
+
+@media (max-width: 900px) {
+  .serpent-frame {
+    left: 0 !important;
+    border-width: 28px !important;
+    border-image-width: 28px !important;
+  }
+  :root { --snake-frame-pad: 28px; }
+  body .main {
+    left: var(--snake-frame-pad) !important;
+    top: calc(var(--snake-frame-pad) + 48px) !important;
+    padding: 1rem !important;
+  }
+}
+@media (min-width: 1400px) {
+  .serpent-frame {
+    border-width: 42px !important;
+    border-image-width: 42px !important;
+  }
+  :root { --snake-frame-pad: 42px; }
 }
 
 </style>

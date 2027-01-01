@@ -1140,16 +1140,20 @@ header{background:transparent;border-bottom:none;padding:2.4rem 3rem 1.2rem}
   transition:transform .3s ease, filter .3s ease;
 }
 /* positions from Baldoni custom.scss */
-.icon-contact{top:18.27%;left:37.64%;width:16.43%}
-.icon-home{top:0.11%;left:44.98%;width:21.10%}
-.icon-talks-workshops{top:6.41%;left:62.85%;width:15.72%}
-.icon-research{top:19.70%;left:26.07%;width:20.71%}
-.icon-bookshop{top:18.58%;left:49.29%;width:15.00%}
-.icon-open-science{top:40.45%;left:21.86%;width:7.67%}
-.icon-illustration{top:37.91%;left:65.00%;width:16.32%}
-.icon-radio{top:31.64%;left:92.95%;width:5.00%}
-.icon-blog{top:37.14%;left:77.29%;width:5.48%}
-.icon-coffee{top:57.26%;left:51.79%;width:7.14%}
+/* Hogwarts campus hotspots — aligned to buildings */
+.icon-research{top:48%;left:22%;width:16%;height:28%} /* Great Hall */
+.icon-bookshop{top:22%;left:38.5%;width:7%;height:48%} /* Astronomy tower → Publications */
+.icon-blog{top:52%;left:46%;width:12%;height:22%} /* Library */
+.icon-illustration{top:58%;left:74%;width:18%;height:18%} /* Greenhouse → Tools */
+.icon-radio{top:35%;left:12%;width:5.5%;height:35%} /* Clock tower → News */
+.icon-talks-workshops{top:32%;left:61%;width:7.5%;height:40%} /* Square tower → Achievements */
+.icon-coffee{top:68%;left:48.5%;width:8%;height:12%} /* Side keep → Side quests */
+.icon-contact{top:68%;left:28%;width:10%;height:14%} /* Gatehouse → Contact */
+.icon-open-science{top:68%;left:2%;width:16%;height:12%} /* Bridge → CV */
+.icon-home{top:52%;left:4.5%;width:5%;height:22%} /* Press turret used as About secondary — keep About via gate */
+.icon-press{top:52%;left:4.5%;width:5%;height:22%}
+.icon-about{top:78%;left:38%;width:10%;height:8%}
+
 
 .city-label{
   position:absolute;
@@ -1176,7 +1180,7 @@ header{background:transparent;border-bottom:none;padding:2.4rem 3rem 1.2rem}
   left:50%;
   transform:translateX(-50%);
   border:6px solid transparent;
-  border-top-color:#f8ca5d;
+  border-top-color:#AAAAAA;
 }
 .city-icon:hover .city-label{
   opacity:1;
@@ -1213,7 +1217,7 @@ a:not(.city-icon):not(.pill-cta):not(.btn):not(.sidebar-nav a):not(.card-link){
   border-radius:999px;
   margin:0.5rem 0 1rem;
 }
-.award-badge a{color:#a3be6e;background:none;font-weight:600}
+.award-badge a{color:#2A623D;background:none;font-weight:600}
 
 @media(max-width:700px){
   .city-icon{opacity:1}
@@ -1448,7 +1452,7 @@ body.dark-mode .main{
   --ink2:#D5CEC0 !important;
   --ink3:#A79F90 !important;
   --ink4:#7A7368 !important;
-  --paper:#14110E !important;
+  --paper:#0a0c0a !important;
   --paper2:#1C1814 !important;
   --paper3:#2E2822 !important;
 }
@@ -1495,7 +1499,7 @@ body.dark-mode .card-date,
 body.dark-mode .card-tag{color:var(--ink3) !important;}
 body.dark-mode .section-label,
 body.dark-mode .page-title{color:var(--ink) !important;}
-body.dark-mode a:not(.sidebar-nav a):not(.btn):not(.pill-cta){color:#E8A07A;}
+body.dark-mode a:not(.sidebar-nav a):not(.btn):not(.pill-cta){color:#2A623D;}
 body.dark-mode footer{color:var(--ink3) !important;}
 
 
@@ -2057,6 +2061,105 @@ body.dark-mode .main::before {
   .main::before { inset: 6px; border-width: 14px; }
 }
 
+
+/* VISIBLE silver-serpent page frame */
+.serpent-frame {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  left: var(--sidebar-w, 228px);
+  pointer-events: none;
+  z-index: 200;
+}
+.sf-edge {
+  position: absolute;
+  background-color: #0d1510;
+  background-repeat: repeat;
+}
+.sf-top, .sf-bottom {
+  left: 0; right: 0; height: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2728%27%20viewBox%3D%270%200%2080%2028%27%3E%3Crect%20width%3D%2780%27%20height%3D%2728%27%20fill%3D%27%25230d1510%27/%3E%3Cpath%20d%3D%27M0%2014c10-10%2020-10%2030%200s20%2010%2030%200%2020-10%2020%200%27%20fill%3D%27none%27%20stroke%3D%27%2523C8C8C8%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%2014c10-10%2020-10%2030%200s20%2010%2030%200%2020-10%2020%200%27%20fill%3D%27none%27%20stroke%3D%27%25232A623D%27%20stroke-width%3D%271%27%20transform%3D%27translate%280%203%29%27%20opacity%3D%270.8%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2714%27%20r%3D%272%27%20fill%3D%27%2523AAAAAA%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2714%27%20r%3D%272%27%20fill%3D%27%2523AAAAAA%27/%3E%3C/svg%3E");
+  background-size: 80px 28px;
+  border-top: 2px solid #AAAAAA;
+  border-bottom: 2px solid #2A623D;
+}
+.sf-top { top: 0; }
+.sf-bottom { bottom: 0; }
+.sf-left, .sf-right {
+  top: 0; bottom: 0; width: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2780%27%20viewBox%3D%270%200%2028%2080%27%3E%3Crect%20width%3D%2728%27%20height%3D%2780%27%20fill%3D%27%25230d1510%27/%3E%3Cpath%20d%3D%27M14%200c-10%2010-10%2020%200%2030s10%2020%200%2030%2010%2020%200%2020%27%20fill%3D%27none%27%20stroke%3D%27%2523C8C8C8%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2730%27%20r%3D%272%27%20fill%3D%27%2523AAAAAA%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2760%27%20r%3D%272%27%20fill%3D%27%2523AAAAAA%27/%3E%3C/svg%3E");
+  background-size: 28px 80px;
+  border-left: 2px solid #AAAAAA;
+  border-right: 2px solid #2A623D;
+}
+.sf-left { left: 0; }
+.sf-right { right: 0; }
+.sf-corner {
+  position: absolute;
+  width: 28px; height: 28px;
+  background: #0d1510;
+  border: 2px solid #AAAAAA;
+  box-sizing: border-box;
+  z-index: 1;
+}
+.sf-tl { top: 0; left: 0; border-radius: 0 0 8px 0; }
+.sf-tr { top: 0; right: 0; border-radius: 0 0 0 8px; }
+.sf-bl { bottom: 0; left: 0; border-radius: 0 8px 0 0; }
+.sf-br { bottom: 0; right: 0; border-radius: 8px 0 0 0; }
+@media (max-width: 900px) {
+  .serpent-frame { left: 0; }
+}
+/* kill old non-visible border hacks */
+.main::before { content: none !important; display: none !important; }
+
+
+/* Campus map: building-sized hit areas, silver labels */
+.city-wrapper{
+  background:#0d1510 !important;
+  border-color:rgba(170,170,170,0.25) !important;
+  box-shadow:0 12px 40px -12px rgba(0,0,0,0.45) !important;
+}
+.city-layer .city-icon{
+  position:absolute;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  border-radius:8px;
+  transition:background .2s ease, box-shadow .2s ease;
+}
+.city-layer .city-icon img{
+  display:none; /* building itself is the target */
+}
+.city-layer .city-icon .city-label{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(13,21,16,0.88);
+  color:#C8C8C8;
+  border:1px solid rgba(170,170,170,0.45);
+  font-family:var(--mono);
+  font-size:0.62rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:5px 10px;
+  border-radius:6px;
+  white-space:nowrap;
+  opacity:0.92;
+  pointer-events:none;
+  box-shadow:0 4px 14px rgba(0,0,0,0.35);
+}
+.city-layer .city-icon:hover{
+  background:rgba(26,71,42,0.25);
+  box-shadow:inset 0 0 0 2px rgba(170,170,170,0.55);
+}
+.city-layer .city-icon:hover .city-label{
+  color:#fff;
+  border-color:#AAAAAA;
+  background:rgba(26,71,42,0.92);
+}
+
 </style>
 </head>
 <body>
@@ -2153,47 +2256,51 @@ body.dark-mode .main::before {
 </div>
 <div class="city-full">
   <h2 class="city-heading">Explore the city</h2>
-  <p class="city-bridge">Click a building to open that part of the work.</p>
+  <p class="city-bridge">Click a building on the campus to open that part of the work.</p>
   <div class="city-wrapper">
     <div class="city-layer">
-      <img src="img/ceci-city.svg" alt="Illustrated map of site sections as a small city" class="city-background" width="1585" height="984"/>
-      <a href="contact.html" class="city-icon icon-contact" title="Contact">
+      <img src="img/hogwarts-campus.svg" alt="Interactive castle campus map of site sections" class="city-background" width="1585" height="984"/>
+      <a href="contact.html" class="city-icon icon-contact" title="Gatehouse — Contact">
         <img src="img/icons/contact.svg" alt=""/>
         <span class="city-label">Say hello</span>
       </a>
-      <a href="index.html" class="city-icon icon-home" title="About">
+      <a href="press.html" class="city-icon icon-press" title="Turret — Press">
+        <img src="img/icons/home.svg" alt=""/>
+        <span class="city-label">Press</span>
+      </a>
+      <a href="index.html" class="city-icon icon-about" title="Courtyard — About">
         <img src="img/icons/home.svg" alt=""/>
         <span class="city-label">About</span>
       </a>
-      <a href="research.html" class="city-icon icon-research" title="Research">
+      <a href="research.html" class="city-icon icon-research" title="Great Hall — Research">
         <img src="img/icons/research.svg" alt=""/>
         <span class="city-label">Research</span>
       </a>
-      <a href="publications.html" class="city-icon icon-bookshop" title="Publications">
+      <a href="publications.html" class="city-icon icon-bookshop" title="Astronomy tower — Publications">
         <img src="img/icons/bookshop.svg" alt=""/>
         <span class="city-label">Publications</span>
       </a>
-      <a href="achievements.html" class="city-icon icon-talks-workshops" title="Achievements">
+      <a href="achievements.html" class="city-icon icon-talks-workshops" title="Square tower — Achievements">
         <img src="img/icons/talks-workshops.svg" alt=""/>
         <span class="city-label">Achievements</span>
       </a>
-      <a href="blog.html" class="city-icon icon-blog" title="Blog">
+      <a href="blog.html" class="city-icon icon-blog" title="Library wing — Blog">
         <img src="img/icons/van.svg" alt=""/>
         <span class="city-label">Blog</span>
       </a>
-      <a href="news.html" class="city-icon icon-radio" title="News">
+      <a href="news.html" class="city-icon icon-radio" title="Clock tower — News">
         <img src="img/icons/radio.svg" alt=""/>
         <span class="city-label">News</span>
       </a>
-      <a href="cv.html" class="city-icon icon-open-science" title="CV">
+      <a href="cv.html" class="city-icon icon-open-science" title="Bridge — CV">
         <img src="img/icons/open-science.svg" alt=""/>
         <span class="city-label">CV</span>
       </a>
-      <a href="side-quests.html" class="city-icon icon-coffee" title="Side quests">
+      <a href="side-quests.html" class="city-icon icon-coffee" title="Side keep — Side quests">
         <img src="img/icons/coffee-kiosk.svg" alt=""/>
         <span class="city-label">Side quests</span>
       </a>
-      <a href="research.html" class="city-icon icon-illustration" title="Lab tools">
+      <a href="research.html" class="city-icon icon-illustration" title="Greenhouse — Tools">
         <img src="img/icons/illustrations.svg" alt=""/>
         <span class="city-label">Tools</span>
       </a>
@@ -2221,5 +2328,17 @@ function toggleTheme(){
 var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 2026';
 
 </script>
+
+<div class="serpent-frame" aria-hidden="true">
+  <div class="sf-edge sf-top"></div>
+  <div class="sf-edge sf-bottom"></div>
+  <div class="sf-edge sf-left"></div>
+  <div class="sf-edge sf-right"></div>
+  <div class="sf-corner sf-tl"></div>
+  <div class="sf-corner sf-tr"></div>
+  <div class="sf-corner sf-bl"></div>
+  <div class="sf-corner sf-br"></div>
+</div>
+
 </body>
 </html>

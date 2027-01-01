@@ -488,7 +488,7 @@ body{font-family:'Roboto Slab',Georgia,serif;font-size:17px;line-height:1.75}
 }
 .card{border-radius:12px;border-color:#c8d6b8}
 .featured-label{background:#1A472A !important;border-radius:999px}
-.series-banner{background:#e2ead6 !important;border-left:4px solid #f8ca5d !important}
+.series-banner{background:#e2ead6 !important;border-left:4px solid #AAAAAA !important}
 
 
 .sport-boards{
@@ -697,7 +697,7 @@ body.dark-mode .main{
   --ink2:#D5CEC0 !important;
   --ink3:#A79F90 !important;
   --ink4:#7A7368 !important;
-  --paper:#14110E !important;
+  --paper:#0a0c0a !important;
   --paper2:#1C1814 !important;
   --paper3:#2E2822 !important;
 }
@@ -744,7 +744,7 @@ body.dark-mode .card-date,
 body.dark-mode .card-tag{color:var(--ink3) !important;}
 body.dark-mode .section-label,
 body.dark-mode .page-title{color:var(--ink) !important;}
-body.dark-mode a:not(.sidebar-nav a):not(.btn):not(.pill-cta){color:#E8A07A;}
+body.dark-mode a:not(.sidebar-nav a):not(.btn):not(.pill-cta){color:#2A623D;}
 body.dark-mode footer{color:var(--ink3) !important;}
 
 
@@ -1030,6 +1030,56 @@ body.dark-mode .main::before {
   .main::before { inset: 6px; border-width: 14px; }
 }
 
+
+/* VISIBLE silver-serpent page frame */
+.serpent-frame {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  left: var(--sidebar-w, 228px);
+  pointer-events: none;
+  z-index: 200;
+}
+.sf-edge {
+  position: absolute;
+  background-color: #0d1510;
+  background-repeat: repeat;
+}
+.sf-top, .sf-bottom {
+  left: 0; right: 0; height: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2728%27%20viewBox%3D%270%200%2080%2028%27%3E%3Crect%20width%3D%2780%27%20height%3D%2728%27%20fill%3D%27%25230d1510%27/%3E%3Cpath%20d%3D%27M0%2014c10-10%2020-10%2030%200s20%2010%2030%200%2020-10%2020%200%27%20fill%3D%27none%27%20stroke%3D%27%2523C8C8C8%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%2014c10-10%2020-10%2030%200s20%2010%2030%200%2020-10%2020%200%27%20fill%3D%27none%27%20stroke%3D%27%25232A623D%27%20stroke-width%3D%271%27%20transform%3D%27translate%280%203%29%27%20opacity%3D%270.8%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2714%27%20r%3D%272%27%20fill%3D%27%2523AAAAAA%27/%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2714%27%20r%3D%272%27%20fill%3D%27%2523AAAAAA%27/%3E%3C/svg%3E");
+  background-size: 80px 28px;
+  border-top: 2px solid #AAAAAA;
+  border-bottom: 2px solid #2A623D;
+}
+.sf-top { top: 0; }
+.sf-bottom { bottom: 0; }
+.sf-left, .sf-right {
+  top: 0; bottom: 0; width: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2780%27%20viewBox%3D%270%200%2028%2080%27%3E%3Crect%20width%3D%2728%27%20height%3D%2780%27%20fill%3D%27%25230d1510%27/%3E%3Cpath%20d%3D%27M14%200c-10%2010-10%2020%200%2030s10%2020%200%2030%2010%2020%200%2020%27%20fill%3D%27none%27%20stroke%3D%27%2523C8C8C8%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2730%27%20r%3D%272%27%20fill%3D%27%2523AAAAAA%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2760%27%20r%3D%272%27%20fill%3D%27%2523AAAAAA%27/%3E%3C/svg%3E");
+  background-size: 28px 80px;
+  border-left: 2px solid #AAAAAA;
+  border-right: 2px solid #2A623D;
+}
+.sf-left { left: 0; }
+.sf-right { right: 0; }
+.sf-corner {
+  position: absolute;
+  width: 28px; height: 28px;
+  background: #0d1510;
+  border: 2px solid #AAAAAA;
+  box-sizing: border-box;
+  z-index: 1;
+}
+.sf-tl { top: 0; left: 0; border-radius: 0 0 8px 0; }
+.sf-tr { top: 0; right: 0; border-radius: 0 0 0 8px; }
+.sf-bl { bottom: 0; left: 0; border-radius: 0 8px 0 0; }
+.sf-br { bottom: 0; right: 0; border-radius: 8px 0 0 0; }
+@media (max-width: 900px) {
+  .serpent-frame { left: 0; }
+}
+/* kill old non-visible border hacks */
+.main::before { content: none !important; display: none !important; }
+
 </style>
 </head>
 <body>
@@ -1204,6 +1254,18 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
   }).catch(function(){});
 })();
 </script>
+
+
+<div class="serpent-frame" aria-hidden="true">
+  <div class="sf-edge sf-top"></div>
+  <div class="sf-edge sf-bottom"></div>
+  <div class="sf-edge sf-left"></div>
+  <div class="sf-edge sf-right"></div>
+  <div class="sf-corner sf-tl"></div>
+  <div class="sf-corner sf-tr"></div>
+  <div class="sf-corner sf-bl"></div>
+  <div class="sf-corner sf-br"></div>
+</div>
 
 </body>
 </html>

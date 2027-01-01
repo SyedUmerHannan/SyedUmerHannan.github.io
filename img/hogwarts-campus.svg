@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1585 984" width="1585" height="984" role="img" aria-label="Interactive castle campus map of site sections">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1510"/>
+      <stop offset="55%" stop-color="#1A472A"/>
+      <stop offset="100%" stop-color="#2A623D"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a9288"/>
+      <stop offset="50%" stop-color="#6a726c"/>
+      <stop offset="100%" stop-color="#4a524c"/>
+    </linearGradient>
+    <linearGradient id="stoneLite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8b0a6"/>
+      <stop offset="100%" stop-color="#6e766e"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A472A"/>
+      <stop offset="100%" stop-color="#0a120c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A623D"/>
+      <stop offset="100%" stop-color="#0d1510"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d0d0d0"/>
+      <stop offset="100%" stop-color="#7a7a7a"/>
+    </linearGradient>
+    <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+    <pattern id="brick" width="12" height="8" patternUnits="userSpaceOnUse">
+      <rect width="12" height="8" fill="#6a726c"/>
+      <rect y="0" width="12" height="0.6" fill="#4a524c"/>
+      <rect x="6" y="4" width="12" height="0.6" fill="#4a524c"/>
+    </pattern>
+  </defs>
+
+  <!-- Sky & ground -->
+  <rect width="1585" height="984" fill="url(#sky)"/>
+  <ellipse cx="792" cy="920" rx="900" ry="120" fill="url(#ground)" opacity="0.95"/>
+  <rect y="780" width="1585" height="204" fill="#0d1510"/>
+  <!-- mist -->
+  <ellipse cx="400" cy="760" rx="300" ry="40" fill="#2A623D" opacity="0.25"/>
+  <ellipse cx="1100" cy="770" rx="350" ry="35" fill="#2A623D" opacity="0.2"/>
+
+  <!-- Distant hills -->
+  <path d="M0 720 Q200 660 400 700 T800 680 T1200 710 T1585 690 L1585 800 L0 800 Z" fill="#143220" opacity="0.7"/>
+
+  <!-- ========== BRIDGE (left) → CV ========== -->
+  <g id="bridge">
+    <path d="M40 720 L280 700 L300 740 L60 760 Z" fill="#5a625c"/>
+    <path d="M40 720 L280 700" stroke="#AAAAAA" stroke-width="2" fill="none"/>
+    <path d="M80 730 Q120 690 160 730 Q200 690 240 730" fill="none" stroke="#4a524c" stroke-width="8"/>
+    <rect x="100" y="710" width="12" height="40" fill="#5D5D5D"/>
+    <rect x="200" y="705" width="12" height="45" fill="#5D5D5D"/>
+  </g>
+
+  <!-- ========== GREAT HALL (center-left) → Research ========== -->
+  <g id="great-hall">
+    <!-- main body -->
+    <rect x="320" y="520" width="280" height="220" fill="url(#stone)"/>
+    <rect x="320" y="520" width="280" height="220" fill="url(#brick)" opacity="0.35"/>
+    <!-- roof -->
+    <path d="M300 520 L460 400 L620 520 Z" fill="url(#roof)"/>
+    <path d="M300 520 L460 400 L620 520" fill="none" stroke="#AAAAAA" stroke-width="1.5" opacity="0.5"/>
+    <!-- ridge crest -->
+    <path d="M460 400 L460 380" stroke="#AAAAAA" stroke-width="3"/>
+    <circle cx="460" cy="375" r="6" fill="#AAAAAA"/>
+    <!-- arched windows -->
+    <g fill="#0a120c" stroke="#2A623D" stroke-width="2">
+      <path d="M350 600 v80 h30 v-80 a15 20 0 0 1 -30 0"/>
+      <path d="M400 600 v80 h30 v-80 a15 20 0 0 1 -30 0"/>
+      <path d="M450 600 v80 h30 v-80 a15 20 0 0 1 -30 0"/>
+      <path d="M500 600 v80 h30 v-80 a15 20 0 0 1 -30 0"/>
+      <path d="M550 600 v80 h30 v-80 a15 20 0 0 1 -30 0"/>
+    </g>
+    <!-- door -->
+    <path d="M440 680 v60 h40 v-60 a20 25 0 0 1 -40 0" fill="#1A472A" stroke="#AAAAAA" stroke-width="2"/>
+    <!-- banner over door -->
+    <rect x="430" y="640" width="60" height="28" rx="2" fill="#1A472A" stroke="#AAAAAA" stroke-width="1.5"/>
+    <path d="M445 648 q15 12 30 0" fill="none" stroke="#AAAAAA" stroke-width="2"/>
+  </g>
+
+  <!-- ========== ASTRONOMY TOWER (tall center) → Publications ========== -->
+  <g id="astro-tower">
+    <rect x="620" y="280" width="90" height="460" fill="url(#stoneLite)"/>
+    <rect x="620" y="280" width="90" height="460" fill="url(#brick)" opacity="0.25"/>
+    <!-- levels -->
+    <line x1="620" y1="380" x2="710" y2="380" stroke="#4a524c" stroke-width="2"/>
+    <line x1="620" y1="480" x2="710" y2="480" stroke="#4a524c" stroke-width="2"/>
+    <line x1="620" y1="580" x2="710" y2="580" stroke="#4a524c" stroke-width="2"/>
+    <!-- windows -->
+    <g fill="#0a120c">
+      <rect x="645" y="320" width="18" height="28" rx="2"/>
+      <rect x="670" y="320" width="18" height="28" rx="2"/>
+      <rect x="645" y="420" width="18" height="28" rx="2"/>
+      <rect x="670" y="420" width="18" height="28" rx="2"/>
+      <rect x="645" y="520" width="18" height="28" rx="2"/>
+      <rect x="670" y="520" width="18" height="28" rx="2"/>
+    </g>
+    <!-- conical roof -->
+    <path d="M605 280 L665 160 L725 280 Z" fill="url(#roof)"/>
+    <path d="M665 160 L665 140" stroke="#AAAAAA" stroke-width="2"/>
+    <circle cx="665" cy="136" r="5" fill="#C0C0C0"/>
+    <!-- silver ring -->
+    <ellipse cx="665" cy="275" rx="48" ry="8" fill="none" stroke="#AAAAAA" stroke-width="2"/>
+  </g>
+
+  <!-- ========== LIBRARY WING (right of hall) → Blog ========== -->
+  <g id="library">
+    <rect x="730" y="540" width="200" height="200" fill="url(#stone)"/>
+    <path d="M720 540 L830 470 L940 540 Z" fill="url(#roof)"/>
+    <g fill="#0a120c" stroke="#2A623D" stroke-width="1">
+      <rect x="750" y="580" width="24" height="40" rx="2"/>
+      <rect x="790" y="580" width="24" height="40" rx="2"/>
+      <rect x="830" y="580" width="24" height="40" rx="2"/>
+      <rect x="870" y="580" width="24" height="40" rx="2"/>
+    </g>
+    <!-- books hint: narrow vertical slits -->
+    <g stroke="#AAAAAA" stroke-width="1" opacity="0.4">
+      <line x1="760" y1="650" x2="760" y2="720"/>
+      <line x1="800" y1="650" x2="800" y2="720"/>
+      <line x1="840" y1="650" x2="840" y2="720"/>
+      <line x1="880" y1="650" x2="880" y2="720"/>
+    </g>
+  </g>
+
+  <!-- ========== GREENHOUSE (far right low) → Tools ========== -->
+  <g id="greenhouse">
+    <path d="M1180 620 L1320 580 L1460 620 L1460 740 L1180 740 Z" fill="#1A472A" opacity="0.85"/>
+    <path d="M1180 620 L1320 580 L1460 620" fill="none" stroke="#AAAAAA" stroke-width="2"/>
+    <!-- glass panes -->
+    <g stroke="#2A623D" stroke-width="1.5" fill="#0d1510" opacity="0.6">
+      <rect x="1200" y="640" width="50" height="70"/>
+      <rect x="1265" y="630" width="50" height="80"/>
+      <rect x="1330" y="640" width="50" height="70"/>
+      <rect x="1395" y="645" width="45" height="65"/>
+    </g>
+    <line x1="1180" y1="680" x2="1460" y2="680" stroke="#AAAAAA" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- ========== CLOCK TOWER (left-mid) → News ========== -->
+  <g id="clock-tower">
+    <rect x="200" y="380" width="70" height="340" fill="url(#stoneLite)"/>
+    <path d="M185 380 L235 280 L285 380 Z" fill="url(#roof)"/>
+    <circle cx="235" cy="450" r="28" fill="#0a120c" stroke="#AAAAAA" stroke-width="3"/>
+    <circle cx="235" cy="450" r="3" fill="#AAAAAA"/>
+    <line x1="235" y1="450" x2="235" y2="430" stroke="#C0C0C0" stroke-width="2"/>
+    <line x1="235" y1="450" x2="250" y2="450" stroke="#C0C0C0" stroke-width="2"/>
+    <g fill="#0a120c">
+      <rect x="220" y="520" width="14" height="22" rx="1"/>
+      <rect x="242" y="520" width="14" height="22" rx="1"/>
+      <rect x="220" y="580" width="14" height="22" rx="1"/>
+      <rect x="242" y="580" width="14" height="22" rx="1"/>
+    </g>
+  </g>
+
+  <!-- ========== SQUARE TOWER (right) → Achievements ========== -->
+  <g id="square-tower">
+    <rect x="980" y="360" width="100" height="380" fill="url(#stone)"/>
+    <rect x="980" y="360" width="100" height="380" fill="url(#brick)" opacity="0.3"/>
+    <path d="M965 360 L1030 260 L1095 360 Z" fill="url(#roof)"/>
+    <rect x="1005" y="300" width="50" height="30" fill="#1A472A" stroke="#AAAAAA" stroke-width="1.5"/>
+    <g fill="#0a120c">
+      <rect x="1005" y="420" width="20" height="30" rx="2"/>
+      <rect x="1035" y="420" width="20" height="30" rx="2"/>
+      <rect x="1005" y="520" width="20" height="30" rx="2"/>
+      <rect x="1035" y="520" width="20" height="30" rx="2"/>
+      <rect x="1005" y="620" width="20" height="30" rx="2"/>
+      <rect x="1035" y="620" width="20" height="30" rx="2"/>
+    </g>
+    <!-- pennant -->
+    <path d="M1030 260 L1030 220" stroke="#AAAAAA" stroke-width="2"/>
+    <path d="M1030 220 L1065 235 L1030 250 Z" fill="#1A472A" stroke="#AAAAAA" stroke-width="1"/>
+  </g>
+
+  <!-- ========== SIDE KEEP (lower center) → Side quests ========== -->
+  <g id="side-keep">
+    <rect x="780" y="700" width="120" height="80" fill="url(#stone)"/>
+    <path d="M770 700 L840 650 L910 700 Z" fill="url(#roof)"/>
+    <rect x="820" y="740" width="40" height="40" fill="#1A472A" stroke="#AAAAAA" stroke-width="1.5"/>
+    <circle cx="840" cy="680" r="8" fill="#0a120c" stroke="#2A623D"/>
+  </g>
+
+  <!-- ========== GATEHOUSE (front center) → Contact / About ========== -->
+  <g id="gatehouse">
+    <rect x="450" y="700" width="160" height="90" fill="url(#stoneLite)"/>
+    <path d="M440 700 L530 640 L620 700 Z" fill="url(#roof)"/>
+    <path d="M500 730 v60 h60 v-60 a30 35 0 0 1 -60 0" fill="#0a120c" stroke="#AAAAAA" stroke-width="2"/>
+    <!-- silver portcullis lines -->
+    <g stroke="#AAAAAA" stroke-width="1.2" opacity="0.7">
+      <line x1="510" y1="740" x2="510" y2="790"/>
+      <line x1="530" y1="740" x2="530" y2="790"/>
+      <line x1="550" y1="740" x2="550" y2="790"/>
+    </g>
+  </g>
+
+  <!-- ========== SMALL TURRET (far left) → Press ========== -->
+  <g id="press-turret">
+    <rect x="80" y="560" width="55" height="180" fill="url(#stone)"/>
+    <path d="M70 560 L107 490 L145 560 Z" fill="url(#roof)"/>
+    <rect x="95" y="600" width="14" height="20" fill="#0a120c"/>
+    <rect x="95" y="650" width="14" height="20" fill="#0a120c"/>
+  </g>
+
+  <!-- Path / courtyard -->
+  <path d="M530 790 Q700 820 840 780 Q1000 750 1200 800" fill="none" stroke="#5D5D5D" stroke-width="18" opacity="0.5"/>
+  <path d="M530 790 Q700 820 840 780 Q1000 750 1200 800" fill="none" stroke="#AAAAAA" stroke-width="1" opacity="0.3"/>
+
+  <!-- Floating labels (decorative, actual labels are HTML) -->
+  <g font-family="Georgia, serif" font-size="13" fill="#AAAAAA" opacity="0.35" letter-spacing="1">
+    <text x="400" y="500">Great Hall</text>
+    <text x="630" y="250">Tower</text>
+    <text x="1180" y="560">Greenhouse</text>
+  </g>
+
+  <!-- subtle silver stars -->
+  <g fill="#AAAAAA" opacity="0.4">
+    <circle cx="100" cy="80" r="1.5"/><circle cx="300" cy="50" r="1"/><circle cx="500" cy="90" r="1.2"/>
+    <circle cx="900" cy="60" r="1.5"/><circle cx="1200" cy="100" r="1"/><circle cx="1400" cy="70" r="1.3"/>
+    <circle cx="150" cy="150" r="1"/><circle cx="1100" cy="40" r="1.1"/>
+  </g>
+</svg>

@@ -1032,47 +1032,6 @@ body:not(.dark-mode) .subtitle, body:not(.dark-mode) .meta {
 
 
 
-/* User snake frame — thick border-image so braid is visible */
-.serpent-frame {
-  position: fixed;
-  top: 4px;
-  right: 4px;
-  bottom: 4px;
-  left: calc(var(--sidebar-w, 228px) + 4px);
-  pointer-events: none;
-  z-index: 200;
-  border-style: solid;
-  border-color: transparent;
-  border-width: 72px 64px;
-  border-image-source: url("img/snake-frame.png");
-  border-image-slice: 30% 28%;
-  border-image-width: 72px 64px;
-  border-image-repeat: stretch;
-  background: transparent !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-}
-.serpent-frame::before { display: none !important; }
-.serpent-frame .sf-snake { display: none !important; }
-body.dark-mode .serpent-frame {
-  border-image-source: url("img/snake-frame-silver.png");
-}
-@media (max-width: 900px) {
-  .serpent-frame {
-    left: 2px; right: 2px; top: 2px; bottom: 2px;
-    border-width: 44px 40px;
-    border-image-width: 44px 40px;
-  }
-}
-/* Keep page content inside the frame */
-.page-shell, .wrap, main, .main-column {
-  box-sizing: border-box;
-}
-main {
-  padding: 0.25rem 0.5rem 1rem;
-}
-
-
 /* Force backgrounds for mode contrast */
 body.dark-mode,
 body.dark-mode .page,
@@ -1104,6 +1063,92 @@ body.dark-mode .pill-cta {
 body.dark-mode .pill-cta.accent {
   background: #1A472A !important;
   color: #C0C0C0 !important;
+}
+
+
+/* === User snake frame: fixed, independent, content scrolls inside === */
+.serpent-frame {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: var(--sidebar-w, 228px) !important;
+  z-index: 300 !important;
+  pointer-events: none !important;
+  border: none !important;
+  border-image: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.serpent-frame::before { display: none !important; content: none !important; }
+.serpent-frame .sf-snake,
+.serpent-frame img {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  object-position: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+body.dark-mode .serpent-frame img {
+  filter: none !important;
+  opacity: 1 !important;
+}
+/* Light mode: slight darken so silver frame reads on cream paper */
+body:not(.dark-mode) .serpent-frame img {
+  filter: brightness(0.55) contrast(1.15) !important;
+}
+
+/* Frame thickness — content must stay inside and clip here */
+:root {
+  --snake-frame-pad: clamp(64px, 11vmin, 130px);
+}
+
+/* Main column is the only vertical scroller inside the frame */
+html, body {
+  height: 100%;
+  overflow: hidden !important;
+}
+body .main {
+  position: fixed !important;
+  top: var(--snake-frame-pad) !important;
+  right: var(--snake-frame-pad) !important;
+  bottom: var(--snake-frame-pad) !important;
+  left: calc(var(--sidebar-w, 228px) + var(--snake-frame-pad)) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  z-index: 1 !important;
+  -webkit-overflow-scrolling: touch;
+  /* content disappears at pad edge — never paints under the snakes */
+  background: var(--paper, #F5F1E8) !important;
+}
+body.dark-mode .main {
+  background: #0a0f0c !important;
+}
+/* Sidebar stays full-height outside the frame */
+.sidebar {
+  z-index: 400 !important;
+}
+
+@media (max-width: 900px) {
+  :root { --snake-frame-pad: 40px; }
+  body .main {
+    left: var(--snake-frame-pad) !important;
+    top: calc(var(--snake-frame-pad) + 48px) !important; /* room for mobile topbar */
+  }
+  .serpent-frame {
+    left: 0 !important;
+  }
 }
 
 </style>
@@ -1251,6 +1296,8 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
 
 </script>
 
-<div class="serpent-frame" aria-hidden="true"></div>
+<div class="serpent-frame" aria-hidden="true">
+  <img src="img/snake-frame-user.png" alt=""/>
+</div>
 </body>
 </html>

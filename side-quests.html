@@ -1389,47 +1389,6 @@ body:not(.dark-mode) .subtitle, body:not(.dark-mode) .meta {
 
 
 
-/* User snake frame — thick border-image so braid is visible */
-.serpent-frame {
-  position: fixed;
-  top: 4px;
-  right: 4px;
-  bottom: 4px;
-  left: calc(var(--sidebar-w, 228px) + 4px);
-  pointer-events: none;
-  z-index: 200;
-  border-style: solid;
-  border-color: transparent;
-  border-width: 72px 64px;
-  border-image-source: url("img/snake-frame.png");
-  border-image-slice: 30% 28%;
-  border-image-width: 72px 64px;
-  border-image-repeat: stretch;
-  background: transparent !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-}
-.serpent-frame::before { display: none !important; }
-.serpent-frame .sf-snake { display: none !important; }
-body.dark-mode .serpent-frame {
-  border-image-source: url("img/snake-frame-silver.png");
-}
-@media (max-width: 900px) {
-  .serpent-frame {
-    left: 2px; right: 2px; top: 2px; bottom: 2px;
-    border-width: 44px 40px;
-    border-image-width: 44px 40px;
-  }
-}
-/* Keep page content inside the frame */
-.page-shell, .wrap, main, .main-column {
-  box-sizing: border-box;
-}
-main {
-  padding: 0.25rem 0.5rem 1rem;
-}
-
-
 /* Force backgrounds for mode contrast */
 body.dark-mode,
 body.dark-mode .page,
@@ -1461,6 +1420,106 @@ body.dark-mode .pill-cta {
 body.dark-mode .pill-cta.accent {
   background: #1A472A !important;
   color: #C0C0C0 !important;
+}
+
+
+/* Lichess Rapid (replaces Duolingo Chess only) */
+.lichess-orb{
+  background:radial-gradient(circle at 35% 30%, #4a5568, #2d3748 55%, #1a202c) !important;
+  color:#E8E8E8 !important;
+  border-color:#718096 !important;
+  box-shadow:0 8px 24px -10px rgba(0,0,0,0.45) !important;
+}
+.lichess-stage .duo-chess-kicker{ color:inherit; }
+body.dark-mode .lichess-orb{
+  background:radial-gradient(circle at 35% 30%, #5a6578, #2d3748 55%, #0f1419) !important;
+  color:#C0C0C0 !important;
+}
+
+
+/* === User snake frame: fixed, independent, content scrolls inside === */
+.serpent-frame {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: var(--sidebar-w, 228px) !important;
+  z-index: 300 !important;
+  pointer-events: none !important;
+  border: none !important;
+  border-image: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.serpent-frame::before { display: none !important; content: none !important; }
+.serpent-frame .sf-snake,
+.serpent-frame img {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+  object-position: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+body.dark-mode .serpent-frame img {
+  filter: none !important;
+  opacity: 1 !important;
+}
+/* Light mode: slight darken so silver frame reads on cream paper */
+body:not(.dark-mode) .serpent-frame img {
+  filter: brightness(0.55) contrast(1.15) !important;
+}
+
+/* Frame thickness — content must stay inside and clip here */
+:root {
+  --snake-frame-pad: clamp(64px, 11vmin, 130px);
+}
+
+/* Main column is the only vertical scroller inside the frame */
+html, body {
+  height: 100%;
+  overflow: hidden !important;
+}
+body .main {
+  position: fixed !important;
+  top: var(--snake-frame-pad) !important;
+  right: var(--snake-frame-pad) !important;
+  bottom: var(--snake-frame-pad) !important;
+  left: calc(var(--sidebar-w, 228px) + var(--snake-frame-pad)) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  z-index: 1 !important;
+  -webkit-overflow-scrolling: touch;
+  /* content disappears at pad edge — never paints under the snakes */
+  background: var(--paper, #F5F1E8) !important;
+}
+body.dark-mode .main {
+  background: #0a0f0c !important;
+}
+/* Sidebar stays full-height outside the frame */
+.sidebar {
+  z-index: 400 !important;
+}
+
+@media (max-width: 900px) {
+  :root { --snake-frame-pad: 40px; }
+  body .main {
+    left: var(--snake-frame-pad) !important;
+    top: calc(var(--snake-frame-pad) + 48px) !important; /* room for mobile topbar */
+  }
+  .serpent-frame {
+    left: 0 !important;
+  }
 }
 
 </style>536</head>
@@ -1614,15 +1673,15 @@ body.dark-mode .pill-cta.accent {
     </div>
   </div>
 
-  <div class="duo-chess-stage">
-  <div class="duo-chess-orb" aria-label="Duolingo Chess rating 631">
-    <span class="duo-chess-flag" aria-hidden="true">♟</span>
-    <span class="duo-chess-elo">631</span>
-    <span class="duo-chess-label">ELO</span>
+  <div class="duo-chess-stage lichess-stage">
+  <div class="duo-chess-orb lichess-orb" aria-label="Lichess Rapid rating">
+    <span class="duo-chess-flag" aria-hidden="true">♞</span>
+    <span class="duo-chess-elo" id="lichess-rapid">1266</span>
+    <span class="duo-chess-label">Rapid</span>
   </div>
   <div class="duo-chess-meta">
-    <div class="duo-chess-kicker">Duolingo Chess</div>
-    <a class="btn duo-btn" href="https://www.duolingo.com/profile/SyedUHannan" target="_blank" rel="noopener noreferrer">Chess →</a>
+    <div class="duo-chess-kicker">Lichess Rapid</div>
+    <a class="btn duo-btn" href="https://lichess.org/@/SyedUmerHannan" target="_blank" rel="noopener noreferrer">Profile →</a>
   </div>
 </div>
 
@@ -1722,5 +1781,25 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
 
 
 <div class="serpent-frame" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var el = document.getElementById('lichess-rapid');
+  if(!el) return;
+  fetch('https://lichess.org/api/user/SyedUmerHannan', { headers: { 'Accept': 'application/json' } })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if(!d || !d.perfs || !d.perfs.rapid || d.perfs.rapid.rating == null) return;
+      el.textContent = String(d.perfs.rapid.rating);
+      var orb = el.closest('[aria-label]');
+      if(orb) orb.setAttribute('aria-label', 'Lichess Rapid rating ' + d.perfs.rapid.rating);
+    })
+    .catch(function(){ /* keep fallback 1266 */ });
+})();
+</script>
+
+<div class="serpent-frame" aria-hidden="true">
+  <img src="img/snake-frame-user.png" alt=""/>
+</div>
 </body>
 </html>

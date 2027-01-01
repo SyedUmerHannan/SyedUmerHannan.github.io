@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" width="180" height="220">
+  <!-- S-curve centerline for scale placement -->
+  <defs>
+    <path id="spine" d="M100 18
+      C 138 32, 152 58, 138 82
+      C 120 108, 78 100, 64 124
+      C 50 150, 78 172, 106 164
+      C 138 155, 155 180, 138 200
+      C 128 210, 110 208, 100 198"/>
+  </defs>
+  <!-- outer body stroke -->
+  <path d="M100 18
+      C 138 32, 152 58, 138 82
+      C 120 108, 78 100, 64 124
+      C 50 150, 78 172, 106 164
+      C 138 155, 155 180, 138 200
+      C 128 210, 110 208, 100 198"
+    fill="none" stroke="#1A2420" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- inner lighter band -->
+  <path d="M100 18
+      C 138 32, 152 58, 138 82
+      C 120 108, 78 100, 64 124
+      C 50 150, 78 172, 106 164
+      C 138 155, 155 180, 138 200
+      C 128 210, 110 208, 100 198"
+    fill="none" stroke="#2A3A32" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- diamond scales along path (hand-placed to follow S) -->
+  <g fill="#D0D0D0" stroke="#1A2420" stroke-width="0.6">
+    <path d="M96 22 l6 5 -6 5 -6-5z"/><path d="M108 28 l6 5 -6 5 -6-5z"/>
+    <path d="M118 36 l6 5 -6 5 -6-5z"/><path d="M128 46 l6 5 -6 5 -6-5z"/>
+    <path d="M134 58 l6 5 -6 5 -6-5z"/><path d="M136 70 l6 5 -6 5 -6-5z"/>
+    <path d="M130 82 l6 5 -6 5 -6-5z"/><path d="M118 92 l6 5 -6 5 -6-5z"/>
+    <path d="M104 98 l6 5 -6 5 -6-5z"/><path d="M90 102 l6 5 -6 5 -6-5z"/>
+    <path d="M78 108 l6 5 -6 5 -6-5z"/><path d="M68 118 l6 5 -6 5 -6-5z"/>
+    <path d="M62 130 l6 5 -6 5 -6-5z"/><path d="M64 144 l6 5 -6 5 -6-5z"/>
+    <path d="M74 156 l6 5 -6 5 -6-5z"/><path d="M88 164 l6 5 -6 5 -6-5z"/>
+    <path d="M104 166 l6 5 -6 5 -6-5z"/><path d="M118 164 l6 5 -6 5 -6-5z"/>
+    <path d="M130 170 l6 5 -6 5 -6-5z"/><path d="M138 182 l6 5 -6 5 -6-5z"/>
+    <path d="M132 194 l5 4 -5 4 -5-4z"/><path d="M120 200 l5 4 -5 4 -5-4z"/>
+    <path d="M108 202 l5 4 -5 4 -5-4z"/>
+  </g>
+  <!-- alternating darker diamonds for pattern -->
+  <g fill="#7A8A7A" stroke="#1A2420" stroke-width="0.4">
+    <path d="M102 30 l4 3.5 -4 3.5 -4-3.5z"/><path d="M122 50 l4 3.5 -4 3.5 -4-3.5z"/>
+    <path d="M132 66 l4 3.5 -4 3.5 -4-3.5z"/><path d="M112 96 l4 3.5 -4 3.5 -4-3.5z"/>
+    <path d="M84 112 l4 3.5 -4 3.5 -4-3.5z"/><path d="M66 138 l4 3.5 -4 3.5 -4-3.5z"/>
+    <path d="M96 160 l4 3.5 -4 3.5 -4-3.5z"/><path d="M124 176 l4 3.5 -4 3.5 -4-3.5z"/>
+    <path d="M126 198 l4 3.5 -4 3.5 -4-3.5z"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="96" cy="16" rx="13" ry="11" fill="#1A2420"/>
+  <g fill="#D0D0D0" stroke="#1A2420" stroke-width="0.5">
+    <path d="M90 10 l5 4 -5 4 -5-4z"/><path d="M100 10 l5 4 -5 4 -5-4z"/>
+    <path d="M95 16 l5 4 -5 4 -5-4z"/>
+  </g>
+  <circle cx="102" cy="12" r="2.4" fill="#F0F0F0"/>
+  <circle cx="102.6" cy="11.4" r="1.1" fill="#0a120c"/>
+  <!-- forked tongue -->
+  <path d="M104 6 Q110 0 108 -2 M104 6 Q112 2 114 0" stroke="#AAAAAA" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</svg>

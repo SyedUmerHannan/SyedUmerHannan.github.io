@@ -1,100 +1,200 @@
 {
-  "updated": "2026-11-03T13:59:49Z",
+  "updated": "2027-01-01T20:15:24Z",
   "scholar_profile": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
   "orcid": "https://orcid.org/0009-0004-0282-8765",
   "researchgate_note": "ResearchGate blocks automated reads; set researchgate_reads manually per paper if needed.",
+  "zenodo_note": "Zenodo records listed below. 25776219 returned 404 at write time and was omitted. Prefer latest version DOIs where a newer record exists.",
   "papers": [
+    {
+      "title": "Machine Learning Identification of Transcriptomic Signatures of Cardiomyocyte Maturation",
+      "year": "2026",
+      "citations": 0,
+      "citations_source": null,
+      "url": "https://academy.kaust.edu.sa/wp-content/uploads/ka-alumni-reports/2026-cardiac-maturation-clock-based-on-myh7-myh6-and-isoform-swit-ad0fe9.pdf",
+      "pdf": "files/cardiac-maturation-clock-myh7-myh6.pdf",
+      "doi": null,
+      "venue": "KAUST Academy alumni report",
+      "type": "preprint",
+      "summary": "Transcriptomic maturation clock from MYH7/MYH6 and TNNI3/TNNI1 isoform switches across 515 human cardiac samples; separates developmental signal from tissue-composition confounds. Companion code: github.com/SyedUmerHannan/cardiomyocyte_maturation.",
+      "repo": "https://github.com/SyedUmerHannan/cardiomyocyte_maturation",
+      "tags": [
+        "cardiomyocyte maturation",
+        "iPSC-CM",
+        "transcriptomics",
+        "MYH7",
+        "MYH6"
+      ],
+      "authors": "Hannan SU, Hannan SA, Alboloshi A, Alghamdi N"
+    },
+    {
+      "title": "Identifiability and experimental design in radical-pair magnetobiology: a cardiac mitochondrial case study with spin-chemistry benchmarks",
+      "year": "2026",
+      "citations": 0,
+      "citations_source": "OpenAlex",
+      "url": "https://doi.org/10.5281/zenodo.25325628",
+      "doi": "10.5281/zenodo.25325628",
+      "venue": "Zenodo",
+      "type": "preprint",
+      "summary": "Minimal radical-pair model on published rat-heart mitochondrial weak-field data: what is identifiable, what is not, and which follow-up designs help.",
+      "tags": [
+        "mitochondria",
+        "magnetobiology",
+        "experimental design"
+      ]
+    },
+    {
+      "title": "Reproducibility archive for: Stress-dependent persistence in collective mortality dynamics",
+      "year": "2026",
+      "citations": 0,
+      "citations_source": "OpenAlex",
+      "url": "https://doi.org/10.5281/zenodo.25486867",
+      "doi": "10.5281/zenodo.25486867",
+      "venue": "Zenodo",
+      "type": "software",
+      "summary": "Code, data extracts, and results for a falsification-oriented test of stress-dependent persistence in collective mortality dynamics.",
+      "tags": [
+        "methods",
+        "simulation"
+      ]
+    },
+    {
+      "title": "Pre-Registered Protocol and Code for Confirmatory Run v37: Finite-Pulse Modal-Event Predictor Across Network Graph Classes",
+      "year": "2026",
+      "citations": 0,
+      "citations_source": "OpenAlex",
+      "url": "https://doi.org/10.5281/zenodo.24570773",
+      "doi": "10.5281/zenodo.24570773",
+      "venue": "Zenodo",
+      "type": "other",
+      "summary": "Pre-registered protocol, simulation code, and checksums for confirmatory run v37 of the finite-pulse modal-event predictor across seven graph classes.",
+      "tags": [
+        "networks",
+        "ignition",
+        "preregistration"
+      ]
+    },
+    {
+      "title": "Analysis plan: finite-sample distinguishability diagnostics for lens substructure",
+      "year": "2026",
+      "citations": 0,
+      "citations_source": "OpenAlex",
+      "url": "https://doi.org/10.5281/zenodo.24537468",
+      "doi": "10.5281/zenodo.24537468",
+      "venue": "Zenodo",
+      "type": "other",
+      "summary": "Preregistered analysis plan and amendments for simulation-only finite-sample distinguishability diagnostics in strong-lens substructure (methods study; no dark-matter claim).",
+      "tags": [
+        "methods",
+        "simulation"
+      ]
+    },
+    {
+      "title": "Simulation data, preregistered protocols and code for ignition loss at strong coupling in bistable networks",
+      "year": "2026",
+      "citations": 0,
+      "citations_source": "OpenAlex",
+      "url": "https://doi.org/10.5281/zenodo.24424703",
+      "doi": "10.5281/zenodo.24424703",
+      "venue": "Zenodo",
+      "type": "dataset",
+      "summary": "Companion data and code for ignition loss at strong coupling in bistable networks: protocols, sweeps, predictors, and verification scripts.",
+      "tags": [
+        "networks",
+        "ignition",
+        "cardiac modeling"
+      ]
+    },
     {
       "title": "Scope study of a third-order event predictor for loss of ignition at strong coupling: protocol, pilot data and audit trail",
       "year": "2026",
       "citations": 0,
       "citations_source": "OpenAlex",
-      "scholar_url": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
       "url": "https://doi.org/10.5281/zenodo.23915040",
       "doi": "10.5281/zenodo.23915040",
       "venue": "Zenodo",
       "type": "dataset",
-      "summary": "Protocol, pilot addendum, code, pilot and confirmatory results, and audit trail for a scope study of the third-order event approximation for the upper ignition boundary in bistable networks.",
-      "researchgate_reads": null,
-      "reads": null,
-      "reads_source": null
+      "summary": "Protocol, pilot addendum, code, pilot and confirmatory results, and audit trail for a third-order event approximation of the upper ignition boundary in bistable networks.",
+      "tags": [
+        "networks",
+        "ignition"
+      ]
     },
     {
       "title": "Species-Resolved Citation Network Data for Cardiac Regeneration Research, 2000–2026",
       "year": "2026",
       "citations": 0,
       "citations_source": "OpenAlex",
-      "scholar_url": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
       "url": "https://doi.org/10.5281/zenodo.23635669",
       "doi": "10.5281/zenodo.23635669",
       "venue": "Zenodo",
       "type": "dataset",
-      "summary": "Bibliographic source data, citation edges, species-resolved fractional citation edges, analysis outputs, and code for a cross-species citation-flow analysis of cardiac regeneration research.",
-      "researchgate_reads": null,
-      "reads": null,
-      "reads_source": null
+      "summary": "OpenAlex-derived citation edges, species-resolved fractional flows, and code for cardiac regeneration literature (2000–2026).",
+      "tags": [
+        "cardiac regeneration",
+        "bibliometrics"
+      ]
     },
     {
       "title": "Transdifferentiation Topic Dynamics in Bone-Marrow Cardiac Regeneration: Data and Analysis",
       "year": "2026",
       "citations": 0,
       "citations_source": "OpenAlex",
-      "scholar_url": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
       "url": "https://doi.org/10.5281/zenodo.23634335",
       "doi": "10.5281/zenodo.23634335",
       "venue": "Zenodo",
       "type": "dataset",
-      "summary": "Derived data and analysis code for a longitudinal study of transdifferentiation-topic presence in bone-marrow cardiac-regeneration literature, 2000–2025.",
-      "researchgate_reads": null,
-      "reads": null,
-      "reads_source": null
+      "summary": "Derived labels and analysis code for transdifferentiation-topic dynamics in bone-marrow cardiac regeneration literature, 2000–2025.",
+      "tags": [
+        "cardiac regeneration",
+        "transdifferentiation"
+      ]
     },
     {
       "title": "ElectroTrace: reproducible ECG/electrophysiology annotation and benchmarking",
       "year": "2026",
       "citations": 0,
       "citations_source": "OpenAlex",
-      "scholar_url": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
-      "url": "https://doi.org/10.5281/zenodo.23188384",
-      "doi": "10.5281/zenodo.23188384",
+      "url": "https://doi.org/10.5281/zenodo.23188385",
+      "doi": "10.5281/zenodo.23188385",
       "venue": "Zenodo",
       "type": "software",
-      "summary": "Research software for ECG/electrophysiology annotation, detector benchmarking, leakage-aware validation, provenance, and calibration-grade ECG/EAM handoffs.",
-      "researchgate_reads": null,
-      "reads": null,
-      "reads_source": null
+      "summary": "ECG/electrophysiology annotation, detector benchmarking, leakage-aware validation, provenance, and calibration-grade ECG/EAM handoffs (Virelion).",
+      "tags": [
+        "electrophysiology",
+        "Virelion",
+        "tools"
+      ]
     },
     {
       "title": "Target-Specific Partial Identification for Cardiomyocyte Regeneration Assays: Bounds, Sensitivity Analyses, and Design Implications",
       "year": "2026",
       "citations": 0,
       "citations_source": "OpenAlex",
-      "scholar_url": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
-      "url": "https://doi.org/10.5281/zenodo.23169639",
-      "doi": "10.5281/zenodo.23169639",
+      "url": "https://doi.org/10.5281/zenodo.23169640",
+      "doi": "10.5281/zenodo.23169640",
       "venue": "Zenodo",
       "type": "preprint",
-      "summary": "Target-first partial-identification framework for cardiomyocyte regeneration studies: bounds, sensitivity analyses, and design implications.",
-      "researchgate_reads": null,
-      "reads": null,
-      "reads_source": null
+      "summary": "CardioReg-Bounds: structural target bounds, sensitivity analyses, and design implications for cardiomyocyte regeneration assays.",
+      "tags": [
+        "cardiac regeneration",
+        "bounds",
+        "assays"
+      ]
     },
     {
       "title": "Virelion Biotech Computational Cardiovascular Research Platform",
       "year": "2026",
       "citations": 0,
       "citations_source": "OpenAlex",
-      "scholar_url": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
       "url": "https://doi.org/10.5281/zenodo.22680867",
       "doi": "10.5281/zenodo.22680867",
       "venue": "Zenodo",
-      "type": "publication",
-      "summary": "Modular computational and research infrastructure for cardiovascular biology, cardiac regeneration, and regenerative medicine tooling.",
-      "researchgate_reads": null,
-      "reads": null,
-      "reads_source": null,
-      "downloads": 7,
-      "views": 42
+      "type": "other",
+      "summary": "Milestone description of the modular Virelion stack for computational cardiovascular and cardiac regeneration research.",
+      "tags": [
+        "Virelion",
+        "platform"
+      ]
     },
     {
       "title": "Ovarian Tissue Cryopreservation in Turner Syndrome: A Narrative Review",
@@ -104,10 +204,11 @@
       "scholar_url": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
       "url": null,
       "doi": null,
-      "venue": null,
+      "venue": "Journal",
       "researchgate_reads": null,
       "reads": null,
-      "reads_source": null
+      "reads_source": null,
+      "type": "peer"
     },
     {
       "title": "Upregulation of ELFN2 in TDP-43 Knockout HeLa M Cells Suggests a Compensatory Mechanism Modulating Glutamatergic Signaling on Chromosome 22",
@@ -117,10 +218,11 @@
       "scholar_url": "https://scholar.google.com/citations?user=HoDp67cAAAAJ&hl=en",
       "url": null,
       "doi": null,
-      "venue": null,
+      "venue": "Journal",
       "researchgate_reads": null,
       "reads": null,
-      "reads_source": null
+      "reads_source": null,
+      "type": "peer"
     },
     {
       "title": "Cutting Through the Debate: Surgical Resection Versus Surveillance-Based Approach for Kikuchi SM2/3 Colorectal Polyps",
@@ -133,8 +235,8 @@
       "venue": "Cureus",
       "researchgate_reads": null,
       "reads": null,
-      "reads_source": null
+      "reads_source": null,
+      "type": "peer"
     }
-  ],
-  "zenodo_note": "Zenodo: datasets 23915040, 23635669, 23634335; ElectroTrace; CardioReg-Bounds; Virelion platform."
+  ]
 }

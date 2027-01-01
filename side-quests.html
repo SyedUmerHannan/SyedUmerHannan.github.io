@@ -1496,14 +1496,38 @@ body.dark-mode .lichess-orb{
 
 
 
-/* === FINAL snake layering fix (user) === */
-html, body {
-  height: 100%;
-  margin: 0 !important;
-  overflow: hidden !important;
+@media (min-width: 769px) and (max-width: 1100px) {
+  html body .main {
+    padding: 56px 60px 88px 60px !important;
+  }
 }
-html body,
-html body.dark-mode {
+
+
+
+
+
+
+/* Lichess board — same pattern as Strava / FieldLevel */
+.sport-board-lichess{
+  border-left:3px solid #629924;
+  background:linear-gradient(165deg,#f4f7f0 0%,#e8efe3 100%);
+}
+.sport-board-lichess .sport-board-brand{color:#629924}
+body.dark-mode .sport-board-lichess{
+  background:linear-gradient(165deg,#1a2218 0%,#121812 100%);
+  border-color:var(--paper3);
+  border-left-color:#629924;
+}
+.lichess-logo{display:block;flex-shrink:0}
+
+
+/* === Silver snake watermark v2 === */
+html, body { height: 100%; margin: 0 !important; overflow: hidden !important; }
+html {
+  background: #0b110d !important;
+  background-color: #0b110d !important;
+}
+html body, html body.dark-mode {
   background: #0b110d !important;
   background-color: #0b110d !important;
   background-image: none !important;
@@ -1513,14 +1537,10 @@ html body:not(.dark-mode) {
   background-color: #F5F1E8 !important;
 }
 
-/* Main = scroll surface only — NEVER a solid fill */
 html body .main,
-html body.dark-mode .main,
-html body.dark-mode div.main {
+html body.dark-mode .main {
   position: fixed !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
+  top: 0 !important; right: 0 !important; bottom: 0 !important;
   left: var(--sidebar-w, 228px) !important;
   height: 100vh !important;
   overflow-x: hidden !important;
@@ -1529,17 +1549,17 @@ html body.dark-mode div.main {
   box-sizing: border-box !important;
   background: transparent !important;
   background-color: transparent !important;
-  background-image: none !important;
-  padding: 72px 84px 110px 84px !important;
+  padding: 45px 65px 80px 65px !important;
   color: #C0C0C0 !important;
-  scrollbar-width: thin;
-  scrollbar-color: #2A623D transparent;
 }
-html body:not(.dark-mode) .main {
-  color: #0a0a0a !important;
-}
-
-/* Every nested box transparent — this was painting the rectangle */
+html body:not(.dark-mode) .main { color: #0a0a0a !important; }
+html body.dark-mode .main h1,
+html body.dark-mode .main h2,
+html body.dark-mode .main h3,
+html body.dark-mode .main p,
+html body.dark-mode .main .header-sub,
+html body.dark-mode .main .flow-lede,
+html body.dark-mode .main .header-name { color: #C0C0C0 !important; }
 html body .main header,
 html body .main .container,
 html body .main main,
@@ -1547,77 +1567,48 @@ html body .main #main-content,
 html body .main .page-section,
 html body .main .about-row,
 html body .main .about-text-col,
-html body .main .about-photo-col,
-html body .main .home-copy,
-html body .main .home-copy-block,
-html body .main .pill-row-cta,
-html body .main section,
-html body .main article,
-html body .main .wrap,
-html body .main [class*="content"],
-html body .main [class*="card"],
-html body .main [class*="box"],
-html body .main [class*="panel"] {
+html body .main section {
   background: transparent !important;
   background-color: transparent !important;
-  background-image: none !important;
   box-shadow: none !important;
 }
-html body.dark-mode .main h1,
-html body.dark-mode .main h2,
-html body.dark-mode .main h3,
-html body.dark-mode .main p,
-html body.dark-mode .main .header-sub,
-html body.dark-mode .main .flow-lede,
-html body.dark-mode .main .header-name {
-  color: #C0C0C0 !important;
-}
-/* photo stays opaque */
-html body .main img.about-photo,
-html body .main .about-photo {
-  background: #fff !important;
-}
 
-/* Snake ON TOP of everything in the content area */
 .serpent-frame {
   position: fixed !important;
-  top: 12px !important;
-  right: 12px !important;
-  bottom: 12px !important;
-  left: calc(var(--sidebar-w, 228px) + 12px) !important;
-  z-index: 999 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: var(--sidebar-w, 228px) !important;
+  z-index: 1 !important;
   pointer-events: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  border-image: none !important;
+  overflow: hidden !important;
   background: transparent !important;
-  overflow: visible !important;
-  filter: none !important;
+  border: none !important;
 }
 .serpent-frame img {
   position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+  top: -42px !important;
+  right: -42px !important;
+  bottom: -42px !important;
+  left: -42px !important;
+  width: calc(100% + 84px) !important;
+  height: calc(100% + 84px) !important;
   object-fit: fill !important;
-  object-position: center !important;
   display: block !important;
-  border: none !important;
-  filter: none !important;
-  opacity: 1 !important;
   pointer-events: none !important;
+  /* crisp silver watermark on dark */
+  opacity: 0.18 !important;
+  filter: grayscale(100%) brightness(1.25) contrast(1.35) !important;
+  mix-blend-mode: screen !important;
 }
 body:not(.dark-mode) .serpent-frame img {
-  filter: brightness(0.38) contrast(1.28) !important;
+  opacity: 0.14 !important;
+  filter: grayscale(100%) brightness(0.45) contrast(1.4) !important;
+  mix-blend-mode: multiply !important;
 }
 
 .sidebar { z-index: 1000 !important; }
 .leaf-frame { display: none !important; }
-
-body .main::-webkit-scrollbar { width: 6px; }
-body .main::-webkit-scrollbar-thumb { background: #2A623D; border-radius: 3px; }
-body .main::-webkit-scrollbar-track { background: transparent; }
 
 @media (max-width: 768px) {
   .serpent-frame { display: none !important; }
@@ -1627,35 +1618,6 @@ body .main::-webkit-scrollbar-track { background: transparent; }
     height: calc(100vh - 48px) !important;
     padding: 1rem 1.1rem 1.5rem !important;
   }
-}
-@media (min-width: 769px) and (max-width: 1100px) {
-  html body .main {
-    padding: 56px 60px 88px 60px !important;
-  }
-}
-
-
-/* seamless canvas — html + body same color, nothing pure black */
-html {
-  background: #0b110d !important;
-  background-color: #0b110d !important;
-}
-html body,
-html body.dark-mode {
-  background: #0b110d !important;
-  background-color: #0b110d !important;
-  background-image: none !important;
-}
-html body:not(.dark-mode) {
-  background: #F5F1E8 !important;
-  background-color: #F5F1E8 !important;
-}
-/* ensure no pure-black anywhere under the frame */
-html body.dark-mode .main,
-html body.dark-mode .main::before,
-html body.dark-mode .main::after {
-  background: transparent !important;
-  background-color: transparent !important;
 }
 
 </style>536</head>
@@ -1781,6 +1743,24 @@ html body.dark-mode .main::after {
 </div>
 
 
+
+<h2 class="section-label" style="margin-top:0.8rem;font-size:0.85rem">Chess</h2>
+<div class="sport-boards" style="margin-bottom:1.8rem">
+  <div class="sport-board sport-board-lichess" id="lichess-board">
+    <div class="fl-widget-head">
+      <svg class="lichess-logo" viewBox="0 0 50 50" width="22" height="22" aria-hidden="true"><path fill="#629924" d="M25 2C12.3 2 2 12.3 2 25s10.3 23 23 23 23-10.3 23-23S37.7 2 25 2zm0 6c9.4 0 17 7.6 17 17s-7.6 17-17 17S8 34.4 8 25 15.6 8 25 8zm-1.5 4v6.2c-3.1.5-5.5 3.1-5.5 6.3 0 1.4.4 2.7 1.2 3.7L14 36h6.5l3.2-6.2c.4 0 .8.1 1.3.1.4 0 .8 0 1.2-.1L29.5 36H36l-5.2-8.2c.8-1 1.2-2.3 1.2-3.7 0-3.2-2.4-5.8-5.5-6.3V12h-3z"/></svg>
+      <div class="sport-board-brand">Lichess · Rapid</div>
+    </div>
+    <div class="sport-board-title">Rated play</div>
+    <ul class="sport-board-stats" id="lichess-stats">
+      <li><span>Rapid</span><strong id="lichess-rapid">1266</strong></li>
+      <li><span>Username</span><strong>SyedUmerHannan</strong></li>
+      <li><span>Format</span><strong>Rapid · online</strong></li>
+    </ul>
+    <a class="btn btn-accent sport-board-btn" href="https://lichess.org/@/SyedUmerHannan" target="_blank" rel="noopener noreferrer">Open Lichess →</a>
+  </div>
+</div>
+
 <h2 class="section-label" style="margin-top:0.8rem;font-size:0.85rem">Minecraft</h2>
 <div class="mc-stage">
   <div class="mc-art">
@@ -1806,17 +1786,6 @@ html body.dark-mode .main::after {
     <div class="duo-widget-wrap">
       <img class="duo-widget" src="https://duolingo-stats-card.vercel.app/api?username=SyedUHannan&amp;theme=forest" alt="Live Duolingo stats for SyedUHannan" width="500" height="200" loading="lazy"/>
     </div>
-  </div>
-
-  <div class="duo-chess-stage lichess-stage">
-  <div class="duo-chess-orb lichess-orb" aria-label="Lichess Rapid rating">
-    <span class="duo-chess-flag" aria-hidden="true">♞</span>
-    <span class="duo-chess-elo" id="lichess-rapid">1266</span>
-    <span class="duo-chess-label">Rapid</span>
-  </div>
-  <div class="duo-chess-meta">
-    <div class="duo-chess-kicker">Lichess Rapid</div>
-    <a class="btn duo-btn" href="https://lichess.org/@/SyedUmerHannan" target="_blank" rel="noopener noreferrer">Profile →</a>
   </div>
 </div>
 
@@ -1929,29 +1898,46 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
 
 
 
+
+
+
+
+
+
 <script>
 (function(){
-  function sync(){
+  fetch('https://lichess.org/api/user/SyedUmerHannan')
+    .then(function(r){return r.json();})
+    .then(function(d){
+      var rapid = d && d.perfs && d.perfs.rapid && d.perfs.rapid.rating;
+      var el = document.getElementById('lichess-rapid');
+      if(el && rapid) el.textContent = rapid;
+    })
+    .catch(function(){});
+})();
+</script>
+
+
+<script>
+(function(){
+  function paint(){
     var dark=document.body.classList.contains('dark-mode');
-    document.body.style.setProperty('background', dark ? '#0b110d' : '#F5F1E8', 'important');
-    document.body.style.setProperty('background-color', dark ? '#0b110d' : '#F5F1E8', 'important');
+    var c=dark?'#0b110d':'#F5F1E8';
+    document.documentElement.style.setProperty('background',c,'important');
+    document.documentElement.style.setProperty('background-color',c,'important');
+    document.body.style.setProperty('background',c,'important');
+    document.body.style.setProperty('background-color',c,'important');
     var m=document.querySelector('.main');
-    if(!m) return;
-    m.style.setProperty('background','transparent','important');
-    m.style.setProperty('background-color','transparent','important');
-    m.style.setProperty('color', dark ? '#C0C0C0' : '#0a0a0a', 'important');
-    // strip solid fills from common wrappers
-    m.querySelectorAll('header, .container, main, #main-content, .page-section, .about-row, .about-text-col, .about-photo-col, section, article').forEach(function(el){
-      el.style.setProperty('background','transparent','important');
-      el.style.setProperty('background-color','transparent','important');
-      el.style.setProperty('box-shadow','none','important');
-    });
+    if(m){
+      m.style.setProperty('background','transparent','important');
+      m.style.setProperty('color', dark?'#C0C0C0':'#0a0a0a','important');
+    }
   }
   try{if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode');}catch(e){}
-  sync();
-  document.addEventListener('DOMContentLoaded',sync);
-  window.addEventListener('load',sync);
-  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+  paint();
+  document.addEventListener('DOMContentLoaded',paint);
+  window.addEventListener('load',paint);
+  new MutationObserver(paint).observe(document.body,{attributes:true,attributeFilter:['class']});
   var _t=window.toggleTheme;
   window.toggleTheme=function(){
     if(typeof _t==='function')_t();
@@ -1959,26 +1945,8 @@ var el=document.getElementById('last-updated-date'); if(el) el.textContent='Sep 
       document.body.classList.toggle('dark-mode');
       try{localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');}catch(e){}
     }
-    setTimeout(sync,20);
+    setTimeout(paint,20);
   };
-})();
-</script>
-
-
-<script>
-(function(){
-  function paintCanvas(){
-    var dark=document.body.classList.contains('dark-mode');
-    var c=dark?'#0b110d':'#F5F1E8';
-    document.documentElement.style.setProperty('background',c,'important');
-    document.documentElement.style.setProperty('background-color',c,'important');
-    document.body.style.setProperty('background',c,'important');
-    document.body.style.setProperty('background-color',c,'important');
-  }
-  paintCanvas();
-  document.addEventListener('DOMContentLoaded',paintCanvas);
-  window.addEventListener('load',paintCanvas);
-  new MutationObserver(paintCanvas).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 
